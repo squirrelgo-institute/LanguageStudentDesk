@@ -82,6 +82,7 @@ jobs:
         if: steps.have.outputs.skip != 'true'
         with:
           ref: ${{ inputs.ref || env.TAG }}
+          submodules: recursive
       - uses: actions/checkout@v4
         if: steps.have.outputs.skip != 'true'
         with:
@@ -102,7 +103,7 @@ jobs:
       - name: Fetch the dictionary data
         if: steps.have.outputs.skip != 'true'
         shell: bash
-        working-directory: SquirrelGo-Apps/squirrelgo-dictionary
+        working-directory: go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary
         run: |
           # Windows has python but not python3, which the script calls.
           if ! command -v python3 >/dev/null; then

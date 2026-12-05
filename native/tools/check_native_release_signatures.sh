@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Native release APKs must stay on the committed debug key even when UPLOAD_*
 # is set and their Play bundles are built in the same Gradle run.
-# Kana, Bopomofo, Alphabets, Kanji, Klingon, the Japanese-English Dictionary, Phrasebook, the Orthodox Bible, Language Student Desk, Programming Student Desk, Maths Edu-Training Helper and Electronics Student Desk.
+# Language Student Desk.
 # The dictionary catalog may be empty here: this check only compares certificates.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,18 +22,7 @@ export UPLOAD_KEY_ALIAS=upload
 export UPLOAD_KEY_PASSWORD=throwaway
 chmod +x gradlew
 ./gradlew --no-daemon -Pjed.allowEmpty=true \
-  :android:kana:assembleRelease :android:kana:bundlePlay \
-  :android:bopomofo:assembleRelease :android:bopomofo:bundlePlay \
-  :android:alphabets:assembleRelease :android:alphabets:bundlePlay \
-  :android:kanji:assembleRelease :android:kanji:bundlePlay \
-  :android:klingon:assembleRelease :android:klingon:bundlePlay \
-  :android:dictionary:assembleRelease :android:dictionary:bundlePlay \
-  :android:phrasebook:assembleRelease :android:phrasebook:bundlePlay \
-  :android:orthodox-bible:assembleRelease :android:orthodox-bible:bundlePlay \
-  :android:lsd:assembleRelease :android:lsd:bundlePlay \
-  :android:programming:assembleRelease :android:programming:bundlePlay \
-  :android:math:assembleRelease :android:math:bundlePlay \
-  :android:electronics:assembleRelease :android:electronics:bundlePlay
+  :android:lsd:assembleRelease :android:lsd:bundlePlay
 sdk_dir() {
   if [ -n "${ANDROID_HOME:-}" ]; then
     echo "$ANDROID_HOME"
@@ -78,15 +67,4 @@ check_pair() {
   fi
   echo "$name release APK is the debug key; play bundle is the upload key"
 }
-check_pair Kana android/kana/build/outputs/apk/release/*.apk android/kana/build/outputs/bundle/play/*.aab
-check_pair Bopomofo android/bopomofo/build/outputs/apk/release/*.apk android/bopomofo/build/outputs/bundle/play/*.aab
-check_pair Alphabets android/alphabets/build/outputs/apk/release/*.apk android/alphabets/build/outputs/bundle/play/*.aab
-check_pair Kanji android/kanji/build/outputs/apk/release/*.apk android/kanji/build/outputs/bundle/play/*.aab
-check_pair Klingon android/klingon/build/outputs/apk/release/*.apk android/klingon/build/outputs/bundle/play/*.aab
-check_pair Dictionary android/dictionary/build/outputs/apk/release/*.apk android/dictionary/build/outputs/bundle/play/*.aab
-check_pair Phrasebook android/phrasebook/build/outputs/apk/release/*.apk android/phrasebook/build/outputs/bundle/play/*.aab
-check_pair "Orthodox Bible" android/orthodox-bible/build/outputs/apk/release/*.apk android/orthodox-bible/build/outputs/bundle/play/*.aab
 check_pair "Language Student Desk" android/lsd/build/outputs/apk/release/*.apk android/lsd/build/outputs/bundle/play/*.aab
-check_pair "Programming Student Desk" android/programming/build/outputs/apk/release/*.apk android/programming/build/outputs/bundle/play/*.aab
-check_pair "Maths Edu-Training Helper" android/math/build/outputs/apk/release/*.apk android/math/build/outputs/bundle/play/*.aab
-check_pair "Electronics Student Desk" android/electronics/build/outputs/apk/release/*.apk android/electronics/build/outputs/bundle/play/*.aab

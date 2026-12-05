@@ -1,3 +1,24 @@
 [submodule "data"]
 	path = data
 	url = https://github.com/squirrelgo-institute/squirrel-lang-data
+[submodule "SquirrelGo-Apps/shared"]
+	path = SquirrelGo-Apps/shared
+	url = https://github.com/squirrelgo-institute/squirrelgo-shared
+[submodule "go/squirrelgo-kana"]
+	path = go/squirrelgo-kana
+	url = https://github.com/squirrelgo-institute/squirrelgo-kana
+[submodule "go/squirrelgo-kanji"]
+	path = go/squirrelgo-kanji
+	url = https://github.com/squirrelgo-institute/squirrelgo-kanji
+[submodule "go/squirrelgo-alphabets"]
+	path = go/squirrelgo-alphabets
+	url = https://github.com/squirrelgo-institute/squirrelgo-alphabets
+[submodule "go/squirrelgo-klingon"]
+	path = go/squirrelgo-klingon
+	url = https://github.com/squirrelgo-institute/squirrelgo-klingon
+[submodule "go/squirrelgo-phrasebook"]
+	path = go/squirrelgo-phrasebook
+	url = https://github.com/squirrelgo-institute/squirrelgo-phrasebook
+[submodule "go/squirrelgo-dictionary"]
+	path = go/squirrelgo-dictionary
+	url = https://github.com/squirrelgo-institute/squirrelgo-dictionary

@@ -29,6 +29,8 @@ BEGIN = "<!-- sg-alphabets:"
 END = "<!-- /sg-alphabets -->"
 
 problems = []
+# SquirrelGo apps the Desk does not load (not vendored under go/).
+NOT_IN_DESK = {"squirrelgo-bopomofo", "squirrelgo-orthodox-bible"}
 
 
 def alphabets_block():
@@ -91,6 +93,8 @@ def check_launcher():
     for app_id, tag, apk, web in apps:
         folder = Path(web).parent.parent
         in_suite.add(folder.name)
+        if folder.name in NOT_IN_DESK:
+            continue
         if not (SG / web).is_file():
             problems.append(f"suite.js {app_id}: {web} does not exist")
         if not (SG / folder / "index.html").is_file():

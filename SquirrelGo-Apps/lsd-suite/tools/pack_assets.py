@@ -15,6 +15,7 @@ clips. Generated JMdict shards are not in the repo, so they are not packed.
 """
 
 import argparse
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -98,7 +99,8 @@ def copy_tree(rel, www):
         base = Path(dirpath)
         dropped = []
         for name in names:
-            if skip((base / name).resolve().relative_to(ROOT)):
+            # abspath, not resolve(): the SquirrelGo app folders are symlinks into go/.
+            if skip(Path(os.path.abspath(base / name)).relative_to(ROOT)):
                 dropped.append(name)
         return dropped
 
