@@ -137,7 +137,3 @@ All language content (meta, grammar, vocabulary, reference cards, character tabl
 ## Expanding LSD
 
 See [LSD-EXPANSION.md](LSD-EXPANSION.md) for the recursive expansion laundry list (doctrine, priority waves, seams, don’ts) for agents growing Desk + SquirrelGo, and [LSD-EXPANSION-NEXT.md](LSD-EXPANSION-NEXT.md) for the next round. Where they disagree with the roadmap issues, the issues win.
-
-## Provenance
-
-This repository was copied from [squirelworks/LanguageStudentDesk](https://github.com/squirelworks/LanguageStudentDesk) at `6182508714ed6093f2567f33a5467465ef62edba` on 2026-12-05. Older history lives there.
