@@ -1,6 +1,8 @@
 # Privacy policy
 
-SquirrelWorks publishes the Android apps named below. This policy covers all of them. Contact: brianhack@hackingcovfefe.com. Source and website: https://github.com/squirelworks/LanguageStudentDesk.
+Vibe Developer: Brian Hack
+
+Brian Hack publishes the Android apps named below. This policy covers all of them. Contact: [brianhack@hackingcovfefe.com](mailto:brianhack@hackingcovfefe.com). Source and website: https://github.com/squirelworks/LanguageStudentDesk.
 
 ## Apps
 
@@ -58,7 +60,7 @@ These apps are study tools for a general audience, ages 13 and older. They are n
 
 ## Contact
 
-Questions about this policy: brianhack@hackingcovfefe.com
+Questions about this policy: [brianhack@hackingcovfefe.com](mailto:brianhack@hackingcovfefe.com)
 
 ## Changes
 
