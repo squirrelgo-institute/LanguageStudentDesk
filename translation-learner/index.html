@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Translation Learner (alpha) — Language Student Desk</title>
+<link rel="stylesheet" href="../languages/learners.css">
+<link rel="stylesheet" href="../languages/klingon/piqad.css">
+<style>
+  .practice { max-width: 760px; margin: 0 auto; }
+  .bar { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .bar .grow { flex: 1; }
+  .prompt { text-align: center; padding: 1.4rem 1rem 1rem; }
+  .prompt .deck { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .prompt .say { font-size: 2rem; line-height: 1.35; word-break: break-word; margin: 0.4rem 0; }
+  .prompt .say.english { font-size: 1.6rem; }
+  .prompt .say .piqad { display: block; font-size: 1.8rem; color: var(--gold); }
+  .prompt .reading { color: #90caf9; font-size: 1.05rem; }
+  .answer { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+  .answer input { flex: 1; min-width: 0; font-size: 1.1rem; padding: 0.6rem 0.7rem; }
+  .verdict { font-size: 1.1rem; font-weight: 600; margin: 0.2rem 0 0.6rem; }
+  .verdict.ok { color: var(--correct); }
+  .verdict.bad { color: var(--hard); }
+  .pieces { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
+  .piece {
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+    text-align: center;
+    min-width: 3.2rem;
+  }
+  .piece .w { font-size: 1.35rem; display: block; }
+  .piece .r { color: #90caf9; font-size: 0.8rem; display: block; }
+  .piece .g { color: var(--muted); font-size: 0.8rem; display: block; }
+  .piece .m { font-size: 0.75rem; display: block; color: var(--correct); }
+  .piece.kept { border-color: var(--correct); }
+  .piece.shown { border-color: #64b5f6; }
+  .piece.dropped { border-color: var(--wrong); background: #2a1719; }
+  .piece.close { border-color: var(--gold); }
+  .piece.close .m { color: var(--gold); }
+  .piece.dropped .m { color: var(--wrong); }
+  .piece.extra { border-color: var(--hard); background: #2a2116; }
+  .piece.extra .m { color: var(--hard); }
+  .piece.grammar .g { font-style: italic; }
+  .piece.unknown { border-style: dashed; }
+  .piece.unknown .g { color: var(--hard); }
+  .added { color: var(--hard); }
+  .tiles { display: flex; flex-wrap: wrap; gap: 0.45rem; min-height: 3.4rem; padding: 0.5rem; border-radius: 8px; }
+  .tiles.slot { background: #141419; border: 1px dashed #444; }
+  .tiles button { font-size: 1.25rem; padding: 0.35rem 0.75rem; }
+  .tiles button small { display: block; font-size: 0.75rem; color: #90caf9; }
+  .model { margin-top: 0.4rem; }
+  .model .say { font-size: 1.25rem; }
+  .legend { display: flex; gap: 0.9rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+  .legend span::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.3rem; vertical-align: -1px; border: 1px solid; }
+  .legend .l-kept::before { border-color: var(--correct); }
+  .legend .l-dropped::before { border-color: var(--wrong); }
+  .legend .l-close::before { border-color: var(--gold); }
+  .legend .l-extra::before { border-color: var(--hard); }
+  .legend .l-grammar::before { border-color: var(--line); }
+  .stats { color: var(--muted); font-size: 0.85rem; }
+  .stats b { color: var(--text); }
+  textarea.free { width: 100%; min-height: 4.5rem; font-size: 1.1rem; }
+  /* The CJK face only for scripts that need it; it spaces Cyrillic out. */
+  .lang-cyrillic .target, .lang-hindi .target, .lang-arabic .target, .lang-greek .target, .lang-latin .target, .lang-french .target, .lang-german .target, .lang-italian .target, .lang-hebrew .target, .lang-thai .target, .lang-bengali .target, .lang-tamil .target, .lang-georgian .target, .lang-armenian .target, table.matrix td.plain { font-family: inherit; }
+  /* The table scrolls inside its own box, so both scroll bars stay on screen;
+     the header row and the meaning column stay pinned while it scrolls. */
+  .matrix-wrap { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 8px; }
+  table.matrix { border-collapse: separate; border-spacing: 0; width: 100%; }
+  table.matrix td, table.matrix th { vertical-align: top; text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); background: var(--bg); }
+  table.matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--card); }
+  table.matrix .mean { position: sticky; left: 0; z-index: 1; background: var(--card); min-width: 11rem; max-width: 16rem; font-weight: normal; border-right: 1px solid var(--line); }
+  table.matrix thead .mean { z-index: 3; }
+  table.matrix .mean .small { display: block; }
+  table.matrix td { min-width: 9rem; }
+  table.matrix td.target { font-size: 1.05rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  table.matrix td.target:hover, table.matrix td.target:focus { outline: 1px solid var(--accent); outline-offset: -1px; }
+  table.matrix td .why { display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; font-size: 0.8rem; margin-top: 0.3rem; font-family: inherit; }
+  table.matrix td .why[hidden] { display: none; }
+  table.matrix td.here { background: #1d1d2a; }
+  table.matrix th.here { color: var(--gold); }
+  table.matrix td.gap { background: repeating-linear-gradient(135deg, transparent 0 6px, #18181d 6px 12px); }
+  .compare { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.6rem; }
+  .cmp { display: inline-flex; align-items: center; gap: 0.15rem; background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.3rem; }
+  .cmp.here { border-color: var(--gold); }
+  .cmp b { padding: 0 0.3rem; font-weight: 600; }
+  .cmp button { background: none; border: none; color: #9fa8da; padding: 0.15rem 0.35rem; font-size: 0.85rem; cursor: pointer; }
+  .cmp button:disabled { color: var(--line); cursor: default; }
+  /* On a phone each sentence becomes a card, with one line per language. */
+  @media (max-width: 640px) {
+    .matrix-wrap { max-height: none; overflow: visible; border: none; }
+    table.matrix, table.matrix tbody, table.matrix tr, table.matrix td, table.matrix th { display: block; width: auto; }
+    table.matrix thead { display: none; }
+    table.matrix tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 0.6rem; overflow: hidden; }
+    table.matrix .mean { position: static; max-width: none; border-right: none; }
+    table.matrix td { min-width: 0; }
+    table.matrix td::before { content: attr(data-lang); display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-family: inherit; }
+  }
+  .wb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.35rem; max-height: 520px; overflow: auto; }
+  .wb-list button { text-align: left; display: flex; gap: 0.5rem; align-items: baseline; padding: 0.35rem 0.55rem; }
+  .wb-list .n { color: var(--muted); font-size: 0.75rem; min-width: 2.2rem; }
+  .wb-list .w { font-size: 1.1rem; }
+  .wb-list .e { color: var(--muted); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wb-list button.none .w { color: var(--muted); }
+  #wbDetail { background: var(--card2); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; }
+  #wbDetail .say { font-size: 1.8rem; }
+  .near { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0; }
+  .near span { background: #15151b; border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.9rem; }
+  .alpha { font-size: 0.6em; font-weight: normal; color: #ffb74d; vertical-align: middle; }
+  .near span small { color: var(--muted); margin-left: 0.3rem; }
+  #langHome .tile .big { font-family: var(--cjk); }
+  .web-graph { border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; }
+  .web-graph svg { display: block; width: 100%; height: auto; }
+  .web-graph line { stroke: var(--line); stroke-width: 1.5; }
+  .web-graph line.here { stroke: var(--gold); }
+  .web-graph line.near { stroke: #7e57c2; stroke-dasharray: 5 5; }
+  .web-graph text { fill: var(--text); font-size: 14px; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+  .web-graph text.w { font-size: 18px; }
+  .web-graph text.cjk { font-family: var(--cjk); }
+  .web-graph text.lang, .web-graph text.sub { fill: var(--muted); font-size: 11px; }
+  .web-graph .here text.lang { fill: var(--gold); }
+  .web-graph text.m { fill: #b39ddb; font-size: 15px; }
+  .web-graph .node[role=button] { cursor: pointer; outline: none; }
+  .web-graph .node[role=button]:hover text.w, .web-graph .node[role=button]:focus text.w, .web-graph .node[role=button]:hover text.m, .web-graph .node[role=button]:focus text.m { text-decoration: underline; }
+  .web-graph .centre ellipse { fill: var(--accent); }
+  .web-graph .centre text { font-size: 16px; font-weight: 600; stroke: var(--accent); }
+  .web-words ul { margin: 0.2rem 0 0.8rem; padding-left: 1.2rem; }
+  .web-words li { margin: 0.2rem 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="grow">
+    <h1 id="title">Translation Learner <span class="alpha">(alpha)</span></h1>
+    <p id="subtitle">Translate sentence by sentence, one piece of meaning at a time: every piece carried over, nothing added.</p>
+  </div>
+  <label class="small muted">Language <select id="langSelect"></select></label>
+</header>
+<nav class="tabs" id="tabs" hidden>
+  <button data-tab="toEnglish" class="active">Into English</button>
+  <button data-tab="toTarget" id="toTargetTab">Into the language</button>
+  <button data-tab="breakdown">Break down a sentence</button>
+  <button data-tab="matrix">Meaning matrix</button>
+  <button data-tab="web">Meaning web</button>
+  <button data-tab="words" id="wordsTab">Top 1,000 words</button>
+</nav>
+<main>
+  <section id="langHome" hidden>
+    <h2>Pick a language</h2>
+    <div class="grid" id="langGrid"></div>
+  </section>
+
+  <section id="toEnglish" class="practice" hidden>
+    <div class="bar">
+      <label class="small muted">Sentences <select class="packSelect"></select></label>
+      <label class="small muted"><input type="checkbox" class="showReading" checked> Reading</label>
+      <span class="grow"></span>
+      <span class="stats"></span>
+    </div>
+    <div class="card">
+      <div class="prompt">
+        <div class="deck" id="enDeck"></div>
+        <div class="say target" id="enSay"></div>
+        <div class="reading" id="enReading"></div>
+        <button class="link small" id="enSpeak" hidden>Listen</button>
+      </div>
+      <div class="answer">
+        <input type="text" id="enInput" placeholder="Your English translation" autocomplete="off" spellcheck="true">
+        <button class="primary" id="enCheck">Check</button>
+      </div>
+      <div class="row small" style="margin-top:0.5rem">
+        <button class="link" id="enHint">Show the meaning pieces</button>
+        <span class="grow"></span>
+        <button class="link" id="enSkip">Skip</button>
+      </div>
+      <div id="enHintBox" hidden></div>
+      <div id="enResult" hidden></div>
+    </div>
+  </section>
+
+  <section id="toTarget" class="practice" hidden>
+    <div class="bar">
+      <label class="small muted">Sentences <select class="packSelect"></select></label>
+      <label class="small muted"><input type="checkbox" class="showReading" checked> Reading</label>
+      <span class="grow"></span>
+      <span class="stats"></span>
+    </div>
+    <div class="card">
+      <div class="prompt">
+        <div class="deck" id="tgDeck"></div>
+        <div class="say english" id="tgSay"></div>
+      </div>
+      <p class="small muted" id="tgHelp">Pick the pieces that carry this meaning, in order. Some pieces belong to other sentences.</p>
+      <div class="tiles slot" id="tgPlaced"></div>
+      <div class="tiles" id="tgBank"></div>
+      <div class="row" style="margin-top:0.5rem">
+        <button class="primary" id="tgCheck">Check</button>
+        <button id="tgClear">Clear</button>
+        <span class="grow"></span>
+        <button class="link small" id="tgSkip">Skip</button>
+      </div>
+      <div id="tgResult" hidden></div>
+    </div>
+  </section>
+
+  <section id="breakdown" class="practice" hidden>
+    <div class="card">
+      <h2>Break down a sentence</h2>
+      <p class="muted small" id="bdHelp"></p>
+      <textarea class="free target" id="bdInput"></textarea>
+      <div class="row" style="margin-top:0.5rem">
+        <button class="primary" id="bdGo">Break down</button>
+        <button id="bdSample">Use a sentence from the lessons</button>
+      </div>
+      <div id="bdResult"></div>
+    </div>
+  </section>
+  <section id="matrix" hidden>
+    <div class="bar">
+      <label class="small muted">Sentences <select class="packSelect"></select></label>
+      <span class="small muted" id="matrixCount"></span>
+    </div>
+    <div class="compare" id="matrixCompare" aria-label="Languages to compare"></div>
+    <p class="muted small">Each row is one meaning; each column says it in one language. Pick the languages to put side by side and move them with the arrows. Tap a sentence to see which piece carries which meaning.</p>
+    <div class="matrix-wrap" id="matrixTable"></div>
+  </section>
+  <section id="words" class="practice" hidden>
+    <div class="card">
+      <h2>Practise the most used words</h2>
+      <p class="muted small">Words come up more often the higher they rank. Type what the word means in English.</p>
+      <div class="prompt">
+        <div class="deck" id="wpRank"></div>
+        <div class="say target" id="wpSay"></div>
+      </div>
+      <div class="answer">
+        <input type="text" id="wpInput" placeholder="English meaning" autocomplete="off">
+        <button class="primary" id="wpCheck">Check</button>
+      </div>
+      <div id="wpResult" hidden></div>
+    </div>
+    <div class="card">
+      <h2 id="wbTitle">The 1,000 most used words</h2>
+      <p class="muted small" id="wbIntro"></p>
+      <div class="bar">
+        <select id="wbFilter">
+          <option value="">All words</option>
+          <option value="known">With a meaning</option>
+          <option value="unknown">Not in the Desk yet</option>
+        </select>
+        <input type="search" id="wbSearch" placeholder="Find a word or meaning" class="grow">
+      </div>
+      <div class="row small"><button class="link" id="wbExport">Download these words as flashcards</button><button class="link" id="sentExport">Download the sentences</button></div>
+      <div id="wbDetail" hidden></div>
+      <div class="wb-list" id="wbList"></div>
+      <p class="small muted" id="wbCredit"></p>
+    </div>
+  </section>
+  <section id="web" hidden>
+    <div class="bar">
+      <label class="small muted">Meaning <select id="webMeaning"></select></label>
+      <button class="link small" id="webRandom">Another meaning</button>
+    </div>
+    <p class="muted small" id="webNote"></p>
+    <div class="web-graph" id="webGraph"></div>
+    <div class="web-words" id="webWords"></div>
+  </section>
+</main>
+<footer class="foot">Part of Language Student Desk · sentences written for the Desk, with word lists shared with the Vocabulary Learner.</footer>
+
+<script src="../languages/registry.js"></script>
+<script src="../languages/lsd-lang.js"></script>
+<script src="data/tested.js"></script>
+<script src="data/exact.js"></script>
+<script src="tokens.js"></script>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

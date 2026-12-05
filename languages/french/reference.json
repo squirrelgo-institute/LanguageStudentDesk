@@ -1,0 +1,277 @@
+{
+  "id": "french",
+  "entries": [
+    {
+      "id": "at-a-glance",
+      "topic": "overview",
+      "title": "French at a glance",
+      "body": [
+        "French is a Romance language, descended from Latin, and an official language in France, Belgium, Switzerland, Canada and many countries in Africa. The subject pronoun stays in the sentence: je, tu, il, elle, nous, vous, ils, elles.",
+        "Many final consonants are silent, and an -e on an adjective often marks the feminine in writing even when you cannot hear it."
+      ],
+      "examples": [
+        {
+          "t": "Je {parle} français.",
+          "e": "I speak French."
+        },
+        {
+          "t": "Je {ne} parle {pas} anglais.",
+          "e": "I don't speak English."
+        }
+      ],
+      "tags": [
+        "pronouns",
+        "spelling"
+      ]
+    },
+    {
+      "id": "cefr-levels",
+      "topic": "overview",
+      "title": "CEFR levels: what the official descriptions say",
+      "body": [
+        "French courses and exams use the Common European Framework of Reference (CEFR), which has six levels: A1 and A2 (basic user), B1 and B2 (independent user), C1 and C2 (proficient user). The table quotes the first sentence of each level from the Council of Europe's global scale.",
+        "DELF covers A1 to B2 and DALF covers C1 and C2, both from France Éducation international, which also runs the TCF.",
+        "The CEFR describes what a learner can do with the language, not which grammar or words to learn, so the grammar column and the levels on this app's grammar are estimates. A range such as A2–B1 means a point commonly turns up at both levels.",
+        "Source: Council of Europe, Common European Framework of Reference for Languages (2001), global scale. The copyright of the scale belongs to the Council of Europe."
+      ],
+      "table": {
+        "head": [
+          "Level",
+          "Official global scale (quoted)",
+          "Grammar you'd usually meet (our estimate)"
+        ],
+        "rows": [
+          [
+            "A1 (basic user)",
+            "\"Can understand and use familiar everyday expressions and very basic phrases aimed at the satisfaction of needs of a concrete type.\"",
+            "être, avoir, articles, -er verbs, ne…pas, aller + infinitive, possessives"
+          ],
+          [
+            "A2 (basic user)",
+            "\"Can understand sentences and frequently used expressions related to areas of most immediate relevance (e.g. very basic personal and family information, shopping, local geography, employment).\"",
+            "passé composé with avoir and être, reflexive verbs, le/lui/leur, the imparfait begins, comparatives"
+          ],
+          [
+            "B1 (independent user)",
+            "\"Can understand the main points of clear standard input on familiar matters regularly encountered in work, school, leisure, etc.\"",
+            "imparfait vs passé composé, futur simple, y and en, qui/que/où, conditionnel, si clauses, subjonctif after il faut que"
+          ],
+          [
+            "B2 (independent user)",
+            "\"Can understand the main ideas of complex text on both concrete and abstract topics, including technical discussions in his/her field of specialisation.\"",
+            "dont and lequel, the passive, reported speech, gérondif, conditionnel passé, bien que and pour que"
+          ],
+          [
+            "C1 (proficient user)",
+            "\"Can understand a wide range of demanding, longer texts, and recognise implicit meaning.\"",
+            "passé simple in writing, nuanced subjunctive, stylistic inversion"
+          ],
+          [
+            "C2 (proficient user)",
+            "\"Can understand with ease virtually everything heard or read.\"",
+            "imparfait du subjonctif and ne explétif (recognising them in formal writing)"
+          ]
+        ]
+      },
+      "tags": [
+        "CEFR",
+        "levels"
+      ],
+      "sources": [
+        "CEFR global scale"
+      ]
+    },
+    {
+      "id": "sounds",
+      "topic": "sounds",
+      "title": "Accents and silent letters",
+      "body": [
+        "é is like the vowel in “say” without the glide. è and ê are more open, like “bed”. ç is an s before a, o, u: français. A final consonant is often silent (parlent sounds like parle), unless the next word begins with a vowel and the consonant is linked across (liaison)."
+      ],
+      "table": {
+        "head": [
+          "Spelling",
+          "Roughly"
+        ],
+        "rows": [
+          [
+            "é",
+            "closed e, as in café"
+          ],
+          [
+            "è, ê",
+            "open e, as in père"
+          ],
+          [
+            "ç",
+            "s, as in français"
+          ],
+          [
+            "ou",
+            "as in vous, “oo”"
+          ],
+          [
+            "u",
+            "like German ü: tu"
+          ],
+          [
+            "r",
+            "at the back of the throat"
+          ],
+          [
+            "final -ent",
+            "silent in ils parlent"
+          ]
+        ]
+      },
+      "tags": [
+        "pronunciation"
+      ]
+    },
+    {
+      "id": "articles",
+      "topic": "grammar",
+      "title": "le, la, les, un, une",
+      "body": "Nouns are masculine or feminine. le and la become l' before a vowel sound. After ne…pas, “a” or “some” becomes de.",
+      "examples": [
+        {
+          "t": "Je n'ai pas {de} livre.",
+          "e": "I don't have a book."
+        }
+      ],
+      "table": {
+        "head": [
+          "",
+          "Masculine",
+          "Feminine",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "the",
+            "le livre",
+            "la table",
+            "les livres"
+          ],
+          [
+            "the, before a vowel",
+            "l'ami",
+            "l'école",
+            "les amis"
+          ],
+          [
+            "a / some",
+            "un livre",
+            "une table",
+            "des livres"
+          ]
+        ]
+      },
+      "tags": [
+        "articles"
+      ]
+    },
+    {
+      "id": "er-verbs",
+      "topic": "verbs",
+      "title": "être, avoir, and -er verbs",
+      "body": "être and avoir are irregular and extremely common. Most other new verbs you meet at the start end in -er and follow parler.",
+      "table": {
+        "head": [
+          "",
+          "parler",
+          "être",
+          "avoir"
+        ],
+        "rows": [
+          [
+            "je",
+            "parle",
+            "suis",
+            "ai (j'ai)"
+          ],
+          [
+            "tu",
+            "parles",
+            "es",
+            "as"
+          ],
+          [
+            "il/elle",
+            "parle",
+            "est",
+            "a"
+          ],
+          [
+            "nous",
+            "parlons",
+            "sommes",
+            "avons"
+          ],
+          [
+            "vous",
+            "parlez",
+            "êtes",
+            "avez"
+          ],
+          [
+            "ils/elles",
+            "parlent",
+            "sont",
+            "ont"
+          ]
+        ]
+      },
+      "tags": [
+        "verbs"
+      ]
+    },
+    {
+      "id": "numbers",
+      "topic": "numbers",
+      "title": "Numbers",
+      "body": "Seize is sixteen. From seventeen the pattern is dix-sept, dix-huit, dix-neuf, then vingt. In France, 70, 80 and 90 are built on vingt (soixante-dix, quatre-vingts, quatre-vingt-dix). Belgium and Switzerland use septante, huitante or octante, and nonante.",
+      "examples": [
+        {
+          "t": "{vingt}",
+          "e": "twenty"
+        },
+        {
+          "t": "j'ai vingt {ans}",
+          "e": "I am twenty (literally “I have twenty years”)"
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "please-thanks",
+      "topic": "phrases",
+      "title": "Please, thanks, and the bill",
+      "body": "s'il vous plaît is the polite “please”; s'il te plaît is for someone you call tu. merci is “thank you”, de rien or je vous en prie answers it. The café bill is l'addition.",
+      "examples": [
+        {
+          "t": "{Merci} beaucoup.",
+          "e": "Thank you very much."
+        },
+        {
+          "t": "L'{addition}, s'il vous plaît.",
+          "e": "The bill, please."
+        }
+      ],
+      "tags": [
+        "politeness"
+      ]
+    },
+    {
+      "id": "tu-vous",
+      "topic": "culture",
+      "title": "tu and vous",
+      "body": "vous is the safe choice with strangers, in shops, and at work. tu is for friends, family, children, and anyone who has invited you to use it. Switching is a small social step; if you are unsure, stay with vous.",
+      "tags": [
+        "politeness"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "id": "italian",
+  "entries": [
+    {
+      "id": "at-a-glance",
+      "topic": "overview",
+      "title": "Italian at a glance",
+      "body": [
+        "Italian is a Romance language, the national language of Italy and an official language of Switzerland. The verb ending usually makes the subject pronoun unnecessary: parlo already means “I speak”.",
+        "Almost every word ends in a vowel. A written accent marks stress on a final vowel: città, caffè, è."
+      ],
+      "examples": [
+        {
+          "t": "{Parlo} italiano.",
+          "e": "I speak Italian."
+        },
+        {
+          "t": "{Non} parlo inglese.",
+          "e": "I don't speak English."
+        }
+      ],
+      "tags": [
+        "verbs",
+        "spelling"
+      ]
+    },
+    {
+      "id": "cefr-levels",
+      "topic": "overview",
+      "title": "CEFR levels: what the official descriptions say",
+      "body": [
+        "Italian courses and exams use the Common European Framework of Reference (CEFR), which has six levels: A1 and A2 (basic user), B1 and B2 (independent user), C1 and C2 (proficient user). The table quotes the first sentence of each level from the Council of Europe's global scale.",
+        "CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia) and PLIDA (Società Dante Alighieri) all certify levels A1 to C2.",
+        "The CEFR describes what a learner can do with the language, not which grammar or words to learn, so the grammar column and the levels on this app's grammar are estimates. A range such as A2–B1 means a point commonly turns up at both levels.",
+        "Source: Council of Europe, Common European Framework of Reference for Languages (2001), global scale. The copyright of the scale belongs to the Council of Europe."
+      ],
+      "table": {
+        "head": [
+          "Level",
+          "Official global scale (quoted)",
+          "Grammar you'd usually meet (our estimate)"
+        ],
+        "rows": [
+          [
+            "A1 (basic user)",
+            "\"Can understand and use familiar everyday expressions and very basic phrases aimed at the satisfaction of needs of a concrete type.\"",
+            "essere, avere, articles, -are/-ere/-ire verbs, non, agreement, mi piace"
+          ],
+          [
+            "A2 (basic user)",
+            "\"Can understand sentences and frequently used expressions related to areas of most immediate relevance (e.g. very basic personal and family information, shopping, local geography, employment).\"",
+            "passato prossimo, reflexive verbs, object pronouns, imperfetto, futuro, comparatives"
+          ],
+          [
+            "B1 (independent user)",
+            "\"Can understand the main points of clear standard input on familiar matters regularly encountered in work, school, leisure, etc.\"",
+            "ci and ne, combined pronouns, condizionale, che/cui, congiuntivo presente, trapassato"
+          ],
+          [
+            "B2 (independent user)",
+            "\"Can understand the main ideas of complex text on both concrete and abstract topics, including technical discussions in his/her field of specialisation.\"",
+            "periodo ipotetico, congiuntivo imperfetto, passive and si passivante, reported speech, passato remoto"
+          ],
+          [
+            "C1 (proficient user)",
+            "\"Can understand a wide range of demanding, longer texts, and recognise implicit meaning.\"",
+            "concordanza dei tempi, gerundio and participio as clauses"
+          ],
+          [
+            "C2 (proficient user)",
+            "\"Can understand with ease virtually everything heard or read.\"",
+            "literary and bureaucratic registers"
+          ]
+        ]
+      },
+      "tags": [
+        "CEFR",
+        "levels"
+      ],
+      "sources": [
+        "CEFR global scale"
+      ]
+    },
+    {
+      "id": "sounds",
+      "topic": "sounds",
+      "title": "How Italian is spelled",
+      "body": "Spelling is close to the sound. c and g are hard before a, o, u (casa, gatto) and soft before e and i (cena “chay-na”, gelato). ch and gh keep them hard (che, ghiaccio). gn is like the ny in “canyon” (gnocchi). Double consonants are held longer: note the difference between note and notte.",
+      "table": {
+        "head": [
+          "Spelling",
+          "Roughly"
+        ],
+        "rows": [
+          [
+            "c, g + a/o/u",
+            "k, g: casa, gatto"
+          ],
+          [
+            "c, g + e/i",
+            "ch, j: cena, gelato"
+          ],
+          [
+            "ch, gh",
+            "k, g before e/i: che"
+          ],
+          [
+            "gn",
+            "ny: gnocchi"
+          ],
+          [
+            "gli",
+            "ly: famiglia"
+          ],
+          [
+            "è",
+            "“is”; e without the accent is “and”"
+          ]
+        ]
+      },
+      "tags": [
+        "pronunciation"
+      ]
+    },
+    {
+      "id": "articles",
+      "topic": "grammar",
+      "title": "il, lo, la, and un, uno, una",
+      "body": "The article agrees with the noun and with the sound that follows. il and un are the ordinary masculine forms. lo and uno are used before s + consonant, z, gn, ps and a few others. gli is the plural of lo.",
+      "table": {
+        "head": [
+          "",
+          "Ordinary masculine",
+          "s + consonant, z…",
+          "Feminine"
+        ],
+        "rows": [
+          [
+            "the",
+            "il libro",
+            "lo studente",
+            "la casa"
+          ],
+          [
+            "the, plural",
+            "i libri",
+            "gli studenti",
+            "le case"
+          ],
+          [
+            "a",
+            "un libro",
+            "uno studente",
+            "una casa"
+          ]
+        ]
+      },
+      "tags": [
+        "articles"
+      ]
+    },
+    {
+      "id": "are-verbs",
+      "topic": "verbs",
+      "title": "essere, avere, and -are verbs",
+      "body": "essere and avere are irregular. Most verbs you learn first end in -are and follow parlare. The h in ho, hai, ha and hanno is silent; it keeps those words distinct from o, ai and a.",
+      "table": {
+        "head": [
+          "",
+          "parlare",
+          "essere",
+          "avere"
+        ],
+        "rows": [
+          [
+            "io",
+            "parlo",
+            "sono",
+            "ho"
+          ],
+          [
+            "tu",
+            "parli",
+            "sei",
+            "hai"
+          ],
+          [
+            "lui/lei",
+            "parla",
+            "è",
+            "ha"
+          ],
+          [
+            "noi",
+            "parliamo",
+            "siamo",
+            "abbiamo"
+          ],
+          [
+            "voi",
+            "parlate",
+            "siete",
+            "avete"
+          ],
+          [
+            "loro",
+            "parlano",
+            "sono",
+            "hanno"
+          ]
+        ]
+      },
+      "tags": [
+        "verbs"
+      ]
+    },
+    {
+      "id": "numbers",
+      "topic": "numbers",
+      "title": "Numbers",
+      "body": "The teens are regular from undici onward except for the spelling of sedici. venti drops the final vowel before uno and otto: ventuno, ventotto. Age uses avere: ho vent'anni.",
+      "examples": [
+        {
+          "t": "{venti}",
+          "e": "twenty"
+        },
+        {
+          "t": "ho venti {anni}",
+          "e": "I am twenty"
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "please-thanks",
+      "topic": "phrases",
+      "title": "Please, thanks, and the bill",
+      "body": "grazie is “thank you”, prego answers it and can also mean “please” or “go ahead”. per favore is the ordinary “please”. The restaurant bill is il conto.",
+      "examples": [
+        {
+          "t": "{Grazie} mille.",
+          "e": "Thank you very much."
+        },
+        {
+          "t": "{Prego}.",
+          "e": "You're welcome."
+        },
+        {
+          "t": "Il {conto}, per favore.",
+          "e": "The bill, please."
+        }
+      ],
+      "tags": [
+        "politeness"
+      ]
+    },
+    {
+      "id": "tu-lei",
+      "topic": "culture",
+      "title": "tu and Lei",
+      "body": "tu is for friends, family and people your own age once you know them. Lei (written with a capital) is the polite “you”, with the same verb forms as “she”. In shops and with strangers, Lei is the safer start.",
+      "tags": [
+        "politeness"
+      ]
+    }
+  ]
+}

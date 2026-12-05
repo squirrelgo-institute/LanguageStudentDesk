@@ -1,0 +1,285 @@
+{
+  "id": "german",
+  "entries": [
+    {
+      "id": "at-a-glance",
+      "topic": "overview",
+      "title": "German at a glance",
+      "body": [
+        "German is a West Germanic language, close to English and Dutch, and the official language of Germany, Austria and much of Switzerland. Nouns are capitalized. The verb in a simple statement sits in second place.",
+        "Articles carry the gender: der (masculine), die (feminine), das (neuter). The plural article is die for every gender."
+      ],
+      "examples": [
+        {
+          "t": "Ich {lerne} Deutsch.",
+          "e": "I am learning German."
+        },
+        {
+          "t": "Heute {lerne} ich Deutsch.",
+          "e": "Today I am learning German."
+        }
+      ],
+      "tags": [
+        "word order",
+        "gender"
+      ]
+    },
+    {
+      "id": "cefr-levels",
+      "topic": "overview",
+      "title": "CEFR levels: what the official descriptions say",
+      "body": [
+        "German courses and exams use the Common European Framework of Reference (CEFR), which has six levels: A1 and A2 (basic user), B1 and B2 (independent user), C1 and C2 (proficient user). The table quotes the first sentence of each level from the Council of Europe's global scale.",
+        "The Goethe-Institut's Goethe-Zertifikat has an exam at each level from A1 to C2; telc and ÖSD exams follow the same levels, and TestDaF is set at B2 to C1.",
+        "The CEFR describes what a learner can do with the language, not which grammar or words to learn, so the grammar column and the levels on this app's grammar are estimates. A range such as A2–B1 means a point commonly turns up at both levels.",
+        "Source: Council of Europe, Common European Framework of Reference for Languages (2001), global scale. The copyright of the scale belongs to the Council of Europe."
+      ],
+      "table": {
+        "head": [
+          "Level",
+          "Official global scale (quoted)",
+          "Grammar you'd usually meet (our estimate)"
+        ],
+        "rows": [
+          [
+            "A1 (basic user)",
+            "\"Can understand and use familiar everyday expressions and very basic phrases aimed at the satisfaction of needs of a concrete type.\"",
+            "sein and haben, the present, der/die/das, verb second, the accusative, nicht and kein, modal verbs, separable verbs"
+          ],
+          [
+            "A2 (basic user)",
+            "\"Can understand sentences and frequently used expressions related to areas of most immediate relevance (e.g. very basic personal and family information, shopping, local geography, employment).\"",
+            "Perfekt, the dative, two-way prepositions, weil and dass with the verb last, comparison"
+          ],
+          [
+            "B1 (independent user)",
+            "\"Can understand the main points of clear standard input on familiar matters regularly encountered in work, school, leisure, etc.\"",
+            "adjective endings, Präteritum, genitive, relative clauses, Konjunktiv II (würde, hätte, wäre), zu + infinitive"
+          ],
+          [
+            "B2 (independent user)",
+            "\"Can understand the main ideas of complex text on both concrete and abstract topics, including technical discussions in his/her field of specialisation.\"",
+            "the passive in all tenses, weak nouns, Konjunktiv II in the past, Konjunktiv I begins"
+          ],
+          [
+            "C1 (proficient user)",
+            "\"Can understand a wide range of demanding, longer texts, and recognise implicit meaning.\"",
+            "Konjunktiv I for reported speech, extended participle phrases, Nominalstil"
+          ],
+          [
+            "C2 (proficient user)",
+            "\"Can understand with ease virtually everything heard or read.\"",
+            "fine register choice, sein + zu and sich lassen as passive alternatives"
+          ]
+        ]
+      },
+      "tags": [
+        "CEFR",
+        "levels"
+      ],
+      "sources": [
+        "CEFR global scale"
+      ]
+    },
+    {
+      "id": "sounds",
+      "topic": "sounds",
+      "title": "Umlauts, ß and ch",
+      "body": [
+        "ä, ö and ü are separate vowels, not decorations. ä is near the vowel in “bed”, ö and ü are rounded (say “ee” with rounded lips for ü). ß is a sharp s, used after a long vowel or diphthong: Fuß, Straße. Switzerland writes ss instead.",
+        "ch after a, o, u and au is the sound in Bach. After e, i, ä, ö, ü and the consonants it is softer, as in ich."
+      ],
+      "table": {
+        "head": [
+          "Spelling",
+          "Roughly"
+        ],
+        "rows": [
+          [
+            "ä",
+            "as in bed"
+          ],
+          [
+            "ö",
+            "like the vowel in French feu"
+          ],
+          [
+            "ü",
+            "like the vowel in French tu"
+          ],
+          [
+            "ß",
+            "ss: Straße “street”"
+          ],
+          [
+            "ch (ich)",
+            "a soft hiss"
+          ],
+          [
+            "ch (Bach)",
+            "as in Scottish loch"
+          ],
+          [
+            "w",
+            "like English v"
+          ],
+          [
+            "v",
+            "often like English f: Vater"
+          ]
+        ]
+      },
+      "tags": [
+        "pronunciation"
+      ]
+    },
+    {
+      "id": "articles",
+      "topic": "grammar",
+      "title": "der, die, das in the nominative and accusative",
+      "body": "Learn each noun with its article. In the accusative (the direct object) only the masculine changes: der → den, ein → einen. die and das stay as they are.",
+      "table": {
+        "head": [
+          "",
+          "Masculine",
+          "Feminine",
+          "Neuter",
+          "Plural"
+        ],
+        "rows": [
+          [
+            "Subject",
+            "der Mann",
+            "die Frau",
+            "das Kind",
+            "die Kinder"
+          ],
+          [
+            "Object",
+            "den Mann",
+            "die Frau",
+            "das Kind",
+            "die Kinder"
+          ],
+          [
+            "“a”, object",
+            "einen Apfel",
+            "eine Frage",
+            "ein Buch",
+            "—"
+          ]
+        ]
+      },
+      "tags": [
+        "articles",
+        "case"
+      ]
+    },
+    {
+      "id": "present",
+      "topic": "verbs",
+      "title": "The present tense",
+      "body": "One present covers “I learn” and “I am learning”. Regular verbs add -e, -st, -t, -en, -t, -en. sein and haben are irregular and come up constantly.",
+      "table": {
+        "head": [
+          "",
+          "machen",
+          "sein",
+          "haben"
+        ],
+        "rows": [
+          [
+            "ich",
+            "mache",
+            "bin",
+            "habe"
+          ],
+          [
+            "du",
+            "machst",
+            "bist",
+            "hast"
+          ],
+          [
+            "er/sie/es",
+            "macht",
+            "ist",
+            "hat"
+          ],
+          [
+            "wir / Sie",
+            "machen",
+            "sind",
+            "haben"
+          ],
+          [
+            "ihr",
+            "macht",
+            "seid",
+            "habt"
+          ],
+          [
+            "sie",
+            "machen",
+            "sind",
+            "haben"
+          ]
+        ]
+      },
+      "tags": [
+        "verbs"
+      ]
+    },
+    {
+      "id": "numbers",
+      "topic": "numbers",
+      "title": "Numbers",
+      "body": "From twenty-one upward, German names the units first: einundzwanzig is “one-and-twenty”. The noun after a number stays singular in the sense that the number itself carries the plural: zwei Bücher, with the noun in the plural form.",
+      "examples": [
+        {
+          "t": "{einundzwanzig}",
+          "e": "twenty-one"
+        },
+        {
+          "t": "zwei {Bücher}",
+          "e": "two books"
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "please-thanks",
+      "topic": "phrases",
+      "title": "Please, thanks, and the bill",
+      "body": "bitte covers both “please” and “you're welcome”. danke is “thank you”. In a café, bitte zahlen or die Rechnung, bitte asks for the bill.",
+      "examples": [
+        {
+          "t": "{Danke} schön.",
+          "e": "Thank you very much."
+        },
+        {
+          "t": "{Bitte}.",
+          "e": "You're welcome. / Please."
+        },
+        {
+          "t": "Die {Rechnung}, bitte.",
+          "e": "The bill, please."
+        }
+      ],
+      "tags": [
+        "politeness"
+      ]
+    },
+    {
+      "id": "regions",
+      "topic": "culture",
+      "title": "Where German is spoken",
+      "body": "Standard German (Hochdeutsch) is what courses teach. Everyday speech in Bavaria, Austria and Switzerland can sound quite different, and Swiss German is a set of dialects rather than a separate spelling system. Written German is shared, with small differences (ss for ß in Switzerland).",
+      "tags": [
+        "dialects"
+      ]
+    }
+  ]
+}

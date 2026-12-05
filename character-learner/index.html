@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Learner — Language Student Desk</title>
+<style>
+  :root {
+    --bg: #0f0f12;
+    --card: #1a1a20;
+    --accent: #5c6bc0;
+    --accent2: #7e57c2;
+    --gold: #ffd54f;
+    --text: #e8e8e8;
+    --muted: #9e9e9e;
+    --correct: #4caf50;
+    --wrong: #ef5350;
+    --sidebar-bg: #16161c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 0.85rem 1rem;
+    border-bottom: 3px solid var(--accent);
+    flex-shrink: 0;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header-titles { flex: 1; text-align: center; min-width: 0; }
+  header h1 { margin: 0; font-size: 1.6rem; }
+  header p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .scripts-toggle {
+    display: none;
+    flex-shrink: 0;
+    background: #2a2a32;
+    color: var(--text);
+    border: 1px solid #555;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .scripts-toggle:hover { border-color: var(--accent); }
+  .scripts-toggle[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); }
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 40;
+  }
+  .drawer-backdrop.visible { display: block; }
+  .app-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  .sidebar {
+    width: 220px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .sidebar.hidden { display: none; }
+  .sidebar h3 {
+    margin: 0;
+    padding: 1rem;
+    font-size: 1rem;
+    border-bottom: 1px solid #333;
+    background: #1a1a22;
+  }
+  .script-select {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .script-select button {
+    background: #222;
+    color: var(--text);
+    border: 1px solid #444;
+    padding: 0.7rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  .script-select button.active, .script-select button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+  .mode-nav {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 0 0 1rem 0;
+    flex-wrap: wrap;
+  }
+  .mode-nav button {
+    background: #2a2a32;
+    color: var(--text);
+    border: 1px solid #555;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mode-nav button.active { background: var(--accent2); }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border: 1px solid #333;
+  }
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.6rem;
+  }
+  .kana-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(80px, 1fr));
+    gap: 0.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .section-title {
+    grid-column: 1 / -1;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin: 1.2rem 0 0.4rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #444;
+  }
+  .char-card {
+    background: #252530;
+    padding: 0.8rem;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+  }
+  .char-card:hover { border-color: var(--gold); }
+  .char-card.learned { border-color: var(--correct); }
+  .char-card.learned::after {
+    content: "✓";
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    color: var(--correct);
+    font-size: 0.8rem;
+  }
+  .char-card .big { font-size: 2.2rem; display: block; }
+  .char-card .small { font-size: 0.8rem; color: var(--muted); }
+  .big-char { font-size: 6rem; text-align: center; margin: 0.5rem 0; }
+  button.primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.3rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  button.primary:hover { opacity: 0.9; }
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #252530;
+    border: 1px solid #444;
+    color: var(--text);
+    padding: 0.8rem;
+    margin: 0.4rem 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .quiz-option:hover { border-color: var(--gold); }
+  .quiz-option.correct { background: #1b3a1b; border-color: var(--correct); }
+  .quiz-option.wrong { background: #3a1b1b; border-color: var(--wrong); }
+  .progress { height: 6px; background: #333; border-radius: 3px; margin: 0.8rem 0; }
+  .progress-bar { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; }
+  .hidden { display: none; }
+  .forms-table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+  }
+  .forms-table th, .forms-table td {
+    padding: 0.6rem;
+    text-align: center;
+    border: 1px solid #444;
+  }
+  .forms-table th { background: #2a2a32; }
+  .forms-table .form-char { font-size: 2rem; }
+  .progress-summary {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .layout-toggle, .level-select {
+    margin: 0.5rem 0 1rem;
+    text-align: center;
+  }
+  .level-select select {
+    background: #222;
+    color: var(--text);
+    border: 1px solid #444;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  footer {
+    text-align: center;
+    padding: 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid #333;
+    flex-shrink: 0;
+  }
+
+
+  .app-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    overflow-y: auto;
+  }
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+
+  body.drawer-layout .scripts-toggle { display: inline-block; }
+  body.drawer-layout .scripts-toggle.hidden-by-scope { display: none; }
+  body.drawer-layout .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(280px, 85vw);
+    z-index: 50;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45);
+  }
+  body.drawer-layout .sidebar.drawer-open { transform: translateX(0); }
+  body.drawer-layout .sidebar.hidden { display: none !important; }
+
+  @font-face {
+    font-family: 'pIqaD';
+    src: url(data:font/truetype;base64,AAEAAAAOAIAAAwBgR1BPUx87NowAAADsAAAKTkdTVUJEdkx1AAALPAAAACBPUy8yfdJCtgAAC1wAAABgY21hcNeE8r4AAAu8AAABwmdhc3D//wADAAANgAAAAAhnbHlm39XCoQAADYgAABtAaGVhZA6PJekAACjIAAAANmhoZWEFiAHPAAApAAAAACRobXR4UDT+5AAAKSQAAACsa2Vybic7MOoAACnQAAAN4GxvY2EAAanIAAA3sAAAALBtYXhwAC4BgQAAOGAAAAAgbmFtZTNcOt0AADiAAAAEhnBvc3TKOVFRAAA9CAAAAbAAAQAAAAoAHgAsAAFERkxUAAgABAAAAAAAAAABAAAAAWtlcm4ACAAAAAEAAAABAAQACQAAAAEACAABAAIAAAAIAAEJxgAEAAAAIgBOALAA8gFAAaoCBAJeArgDDgNUA7IECAReBKgFBgVsBcYGIAaCBtQHPgekCAoIdAjSCTQJegmACY4JnAmiCbAJtgnAABgABAAUAAX/zQAG/8MABwAAAAgADwAJACkACv/NAAv/9gAM/+YADQAPAA7/0gAP/8gAEv/mABP/1wAU/7MAFQAzABYACgAXAAUAGP+kABkACgAaABQAG/+zABz/0gAd/7gAEAAFABQABgAUAAcAFAAIAB8ACwAAAAwAFAARAAAAEv/NABMACgAU/9cAFQAUABj/9gAaAAoAGwAKABz/8QAdAAoAEwAE//sABgAUAAcAJAAIADMACgAPAAsALgAMAAUADgAPAA8ADwAQABQAEQAPABIADwAUACkAFQAfABcAJAAZAAAAGgAzABwAPQAdABQAGgAE/9wABf/DAAb/vQAHAAoACAAfAAn/7AAKAAoACwAfAAz/wwAN/9wADgAKAA8AAAAQAAoAEQAKABIAFAAT//EAFAAKABUADwAW/+EAFwAKABj/swAZ/9wAGgAaABv/qQAcACkAHf+9ABYABP7sAAb/9gAHACkACAAfAAkAAAAK/+EAC//sAAwAGgAN/vsADv/xAA//4QAQAAAAEv+zABT/0gAVAAUAFgAKABf/ZgAY//EAGf9IABoAFAAbAA8AHP/sABYABP/XAAX/uAAG/5QAB//xAAgAAAAK/8gAC//sAAz/4QAN/9wADv/NAA//wwAS/80AE/+zABT/gAAVAA8AF//xABj/pAAZ/+YAGgAPABv/zQAc/80AHf/SABYABP+PAAcAFAAIABoACf/2AAoAFAALABQADAAUAA3/mgAOABQADwAKABD/7AAR/+YAEwAUABQACgAV/+YAFv/2ABcABQAZ/6kAGgAUABv/7AAcACkAHQAFABUABAAPAAUAFAAGAA8ABwAUAAgAHwAJACQACgAKAAwAHwANAAoADwAAABD/9gAS/9wAEwAUABT/8QAVACkAGAAAABkACgAaABQAG//2ABwADwAdAAoAEQAE/+EABwAKAAgAGgAKABQACwAfAAwACgAN/9wADgAUABIACgAUAA8AFQAPABcAFAAZ/+EAGgAuABv/+wAcAC4AHQAUABcABAAPAAX/pAAG/8MACAAPAAkAKQAK/80AC//sAAz/8QANABQADv/hAA//1wARAAoAEv/mABP/zQAU/4oAFQAzABYACgAY/5oAGQAUABoAGgAb/70AHP/hAB3/wwAVAAT/dgAH//YACAAPAAn/1wAKAAoADP/2AA3/ewAOABQADwAKABD/1wAR/+EAEv/2ABMACgAV/9IAFv/xABj/8QAZ/6QAGgAUABv/4QAcABQAHQAFABUABv/xAAcAFAAIACkACgAfAAsAKQANAAAADgAfAA8AFAAQAAAAEQAPABIAHwATAAoAFAAfABUAFAAWAAoAFwApABj/9gAZAAoAGgAzABwAOAAdAAoAEgAE/64ABwAUAAgADwAL//sADAAfAA3/nwAP//sAEAAKABEACgAS/+EAFP/sABUACgAWAAoAF//mABj/+wAZ/6QAGgAPABsAFAAXAAT/zQAF//EABv/hAAcACgAJ//sACv/SAAv/4QAMAA8ADf/NAA7/4QAP/+EAEAAKABEACgAS/8MAE//xABT/zQAVAAoAF//NABj/7AAZ/80AGgAKABsAFAAc/+EAGQAE/9cABf/2AAb/8QAHABQACAAuAAn/7AAKADMACwAzAA3/1wAOADMADwApABAAGgARAB8AEgAuABMACgAUADMAFQApABb/4QAXADMAGP/2ABn/8QAaAD0AG//sABwAQwAd//sAFgAEAAoABQAKAAcAHwAIABoACQAUAAoAAAAMAC4ADQAKAA8ACgARAAoAEv/hABMACgAU//EAFQApABYAFAAXAAoAGAAKABkACgAaACQAGwAUABwACgAdAAoAFgAEAAoABf+zAAb/qQAHAAUACAAKAAkAFAAK//YACwAKAA0ACgAP//YAEAAFABEAFAASAAoAE//hABUAMwAWABQAFwAPABj/mgAZAAoAG/+kABwADwAd/7gAGAAE/ykABf/xAAb/8QAHAAoACAAAAAn/9gAK/9cAC//XAAwAFAAN/yQADv/XAA//1wAQAAoAEQAKABL/wwAT//YAFP/XABf/rgAY//YAGf9NABoAFAAbAB8AHP/hAB0ACgAUAAcADwAIAAoACQAUAAr/7AAL//EADAAUAA0ACgAO//YAD//sABL/7AATAAoAFP/mABUAOAAWAA8AFwAKABj/8QAZAA8AGgAUABsACgAc//YAGgAE/64ABQAPAAYADwAHABoACAAkAAkABQAKAA8ACwAKAAwAHwAN/64ADgAUAA8AFAAQAAoAEQAKABIACgATABoAFAAKABUAFAAWAAoAFwAPABgAFAAZ/9IAGgApABsAFAAcAB8AHQAfABkABAAUAAX/7AAG/+EABwAAAAkAKQAK/80AC//mAAwAAAANAB8ADv/XAA//1wAQ//EAEf/2ABL/1wAT/+wAFP/IABUAMwAWAAoAFwAKABj/4QAZAB8AGgAfABsAAAAc/+EAHf/2ABkABP/XAAX/rgAG/58ABwAfAAgALgAJ/58ACv/7AAsAKQAM/80ADf/sAA4AAAAPAAAAEAAUABEAHwASABQAE//XABT/0gAVAB8AFv/hABcAKQAY/6QAGgAzABv/swAcACQAHf/DABoABAAUAAX/wwAG/80ABwAKAAgAHwAJADgACv/NAAv/8QAM//sADQAfAA7/1wAP/9cAEAAKABEACgAS/+wAE//cABT/1wAVAEgAFgAUABcAFAAY/8MAGQApABoAGgAb/8MAHP/2AB3/yAAXAAT/wwAHAC4ACAAUAAkACgAK/+wAC//sAAwAKQAN/7MAD//2ABAACgARAAoAEv/DABMACgAU/+EAFQAUABYACgAX/8MAGAAAABn/rgAaACkAGwAUABz/+wAdABQAGAAE//YABf/hAAb/4QAH//YACP/7AAkAFAAK//EAC//sAAz/8QAN//YADv/7AA//7AARAAAAEv/hABP/9gAU/+EAFQAPABYACgAX//sAGP/hABkAAAAaABQAG//2AB3/4QARAAT/SAAHAAoACAAAAAn/8QAL/+wADAAPAA3/TQAP//EAEQAAABL/0gAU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//f/+f/q//H/8f/dAAAAAAAA/5oAAAAA/8L/w//y/+UAAABSAFIAAAAA/67/rgAAABQAKQApAD4AAv/+AAAAAAAUAqQAAP+FABQAZ//l/8kAAP+u/67/rv+F/8P/wgAA/5oAAAAPAAwADAAJABsADQAMABf/hQAAAAAAAAAAAHv/1/+uACIARAAAAD4APQB7AFIAUgBSAAAAGwA3/5n/7AB7AAAAAAAAAAAAAAAB/+wAAAGaAqQAGQAAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQAAzQBEAIn/+f/y/+H/6f/p/9L/8QACAAMAH//J/5MAHwACAAP/8P/S/+n/6f/h//P/5QBLAqT/yf+T/97/vAAeABUAFAAf/3b/iv+K/3YAAAAAAIoAdgB2AIr/4f/s/+v/4gAiAEQANwABAAAA9gEfAewABQAAAQABAAEAAI//3f+UAEgA1//cAPYAPQC5AAAAAP/CAAEAAAD2AR8B7AAFAAABAAEAAQAAjwAkAGz/uP8pACQB7P/C/0gAAAAAAD0AAv/+/4ACoQLOALcBfwAAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAOn/6//v/+//8f/y//L/9P/2//P/+P/3//v/+v/+//wAAQAAAAAAAAABAAAAAgAAAAMABwAIAAgABgAIAAcABgAHAAUABQAGAAUABQAFAAQABQAlAEv/8v/1//T/+P/2//j/+P/4//f/+P/4//n/+P/4//n/+QAIAAgACQAJAAgACgAJAAoACQAKAAoACgAKAAsACwALAAsACQALAAsACgAKAAkACgAKAAgACgAJAAgACQAIAAj/+P/4//j/9//3//j/+P/4//f/9//4//b/9//3//f/9wAlAEsABAAFAAUABgAFAAUABgAHAAUABwAGAAcABwAGAAgABwABAAEAAQABAAEAAQAAAAH////8//3/+//6//j/+P/2//T/8//z//H/8f/w/+//7gACAAEAAwACAAMAAgAEAAMAAQADAAMAAwADAAIABAAE/9z/uv/l/7AAAgAEAAMAAwADAAMAAwADAAMAAwACAAIAAwACAAMAQAABAAIAAgACAAMAAwADAAQABAADAAQABQAEAAYABQAGABQAFAATABEAEQAPABAADQAMAAoACgAHAAYAAwAEAAD//wAA/////////////v/+AAgACAAHAAkACAAIAAgACQAKAAkACgAIAAkACQAKAAz/+//5//r/+P/3//f/9//2//T/9f/1//T/9P/0//P/8//4//n/+//8//r/+//7//n/9//2//f/9f/2//X/9v/2//T/9f/1//X/8//1//P/9f/z//T/9P/0//T/9f/1//X/9f/1//X/9v/3//b/9//3//f/9//4//j/+f/4//r/+v/5//v/+f/7//v//P/8//z//v/+//7//v/+//7//v////7//wAA//8AAP//AAAAAAAAAAEAAQABAAIAAwADAAQAAwAEAAQABgAFAAcABgAH//7//v///////wAA//8AAAAAAAMAAwAHAAUACQAKAA0ADAAPAA8AEgARABMAFQAWAAUABQAGAAUABAAEAAQABAAEAAIABAACAAIAAwACAWD/+v/4//n/9v/2//T/8//z//H/8P/y//D/7//v/+//7v/5//r/+//7//v/+//6//oABgAGAAUABwAGAAYABgAHAAUABwAGAAYABgAGAAcAB//C/4T//wAA/////wAA//7////+//7//v////3//v/9//3//f/4//r/+v/6//r//P/8//3//P/9//7//f///////wAAAAAAAQABAAEAAwACAAMABAADAAQABAAGAAUABwAGAAcAAQADAAMAAQADAAEAAgACAAEAAgABAAEAAgABAAEAAAA/AH7/9//5//j/+f/5//n/+v/6//n/+v/6//v/+v/6//z/+wAGAAYABQAGAAQABwAGAAkAEgARABIAEAAQAA8AEAAPAA4ACwAMAAkACwAHAAcABv/4//j/+P/5//f/+f/5//n/+P/4//j/+f/4//r/+P/6/8T/iQAtAIYABwAJAAcACAAIAAgABwAIAAcABwAIAAcABwAHAAcBdv/p/+r/6P/q/+n/6//q/+r/6v/r/+r/7P/r/+v/6//s//r/+P/5//X/9f/z//P/8f/w/+//7//u/+7/7f/t/+z/9f/5//n/+v/5//v/+f/4//v//f/7//3//f/9//7//v/9//7///////4AAAAAAAL/9v/4//n/+P/5//r/+f/7//v/+//8//7//v/+//8AAP//AAEAAAABAAAAAQABAAL/9//5//j/+f/6//r/+v/8//z//f/9//7//v////8AAAAAAAEAAQACAAIAAgAEAAQABAAEAAYABgAGAAcACAAI//v/+//6//r/+//6//r/+v/6//n/+v/5//j/+f/4//gAAgAEAAQABAADAAQABAAGAAMABQAEAAUABAAFAAUABgAKAAoACwAJAAoACAAKAAkACQAIAAkACAAIAAgACAAIAAkABQAHAAYABQAGAAcACQAVABUAEwATABIAEQASAA8ADwANAA0ACwALAAgACAAHABQAFgAUABYAFQAVABcAFgAVABUAFwAWABUAGAAWAAEAAAABAAD/1AfsXw889QALBAAAAAAA1qNxEgAAAADWo3ES/3H/gAK4A0gAAAAHAAIAAQAAAAAAAQAAA1z+7AAAAuL/cf/VArgAAQAAAAAAAAAAAAAAAAAAACsCHwAAAAAAAAAAAAABcQAAAnsAAAGuAAACUv/sAj7/cQKQAAACuf/sAdf//wIV//gCYf/sAnsAAAHrAAABXAAIAhX//QGa//0B1wAAAUgAAAGFAAABmv/pAewAAAHeAAgCpAAAAj0AAALiAAACewAAAlL/6wEKAAABXAAAAj7/7AFcAAgBXAAIAnsAAAFxAAgB1wAAAZr/7AHsAAAB1//sAXEAAAFxAAAC4f/+AAAAAQAADdwAAQJNDAAACQHOAAQABAAUAAQABf/NAAQABv/DAAQABwAAAAQACAAPAAQACQApAAQACv/NAAQAC//2AAQADP/mAAQADQAPAAQADv/SAAQAD//IAAQAEv/mAAQAE//XAAQAFP+zAAQAFQAzAAQAFgAKAAQAFwAFAAQAGP+kAAQAGQAKAAQAGgAUAAQAG/+zAAQAHP/SAAQAHf+4AAUABQAUAAUABgAUAAUABwAUAAUACAAfAAUACwAAAAUADAAUAAUAEQAAAAUAEv/NAAUAEwAKAAUAFP/XAAUAFQAUAAUAGP/2AAUAGgAKAAUAGwAKAAUAHP/xAAUAHQAKAAYABP/7AAYABgAUAAYABwAkAAYACAAzAAYACgAPAAYACwAuAAYADAAFAAYADgAPAAYADwAPAAYAEAAUAAYAEQAPAAYAEgAPAAYAFAApAAYAFQAfAAYAFwAkAAYAGQAAAAYAGgAzAAYAHAA9AAYAHQAUAAcABP/cAAcABf/DAAcABv+9AAcABwAKAAcACAAfAAcACf/sAAcACgAKAAcACwAfAAcADP/DAAcADf/cAAcADgAKAAcADwAAAAcAEAAKAAcAEQAKAAcAEgAUAAcAE//xAAcAFAAKAAcAFQAPAAcAFv/hAAcAFwAKAAcAGP+zAAcAGf/cAAcAGgAaAAcAG/+pAAcAHAApAAcAHf+9AAgABP7sAAgABv/2AAgABwApAAgACAAfAAgACQAAAAgACv/hAAgAC//sAAgADAAaAAgADf77AAgADv/xAAgAD//hAAgAEAAAAAgAEv+zAAgAFP/SAAgAFQAFAAgAFgAKAAgAF/9mAAgAGP/xAAgAGf9IAAgAGgAUAAgAGwAPAAgAHP/sAAkABP/XAAkABf+4AAkABv+UAAkAB//xAAkACAAAAAkACv/IAAkAC//sAAkADP/hAAkADf/cAAkADv/NAAkAD//DAAkAEv/NAAkAE/+zAAkAFP+AAAkAFQAPAAkAF//xAAkAGP+kAAkAGf/mAAkAGgAPAAkAG//NAAkAHP/NAAkAHf/SAAoABP+PAAoABwAUAAoACAAaAAoACf/2AAoACgAUAAoACwAUAAoADAAUAAoADf+aAAoADgAUAAoADwAKAAoAEP/sAAoAEf/mAAoAEwAUAAoAFAAKAAoAFf/mAAoAFv/2AAoAFwAFAAoAGf+pAAoAGgAUAAoAG//sAAoAHAApAAoAHQAFAAsABAAPAAsABQAUAAsABgAPAAsABwAUAAsACAAfAAsACQAkAAsACgAKAAsADAAfAAsADQAKAAsADwAAAAsAEP/2AAsAEv/cAAsAEwAUAAsAFP/xAAsAFQApAAsAGAAAAAsAGQAKAAsAGgAUAAsAG//2AAsAHAAPAAsAHQAKAAwABP/hAAwABwAKAAwACAAaAAwACgAUAAwACwAfAAwADAAKAAwADf/cAAwADgAUAAwAEgAKAAwAFAAPAAwAFQAPAAwAFwAUAAwAGf/hAAwAGgAuAAwAG//7AAwAHAAuAAwAHQAUAA0ABAAPAA0ABf+kAA0ABv/DAA0ACAAPAA0ACQApAA0ACv/NAA0AC//sAA0ADP/xAA0ADQAUAA0ADv/hAA0AD//XAA0AEQAKAA0AEv/mAA0AE//NAA0AFP+KAA0AFQAzAA0AFgAKAA0AGP+aAA0AGQAUAA0AGgAaAA0AG/+9AA0AHP/hAA0AHf/DAA4ABP92AA4AB//2AA4ACAAPAA4ACf/XAA4ACgAKAA4ADP/2AA4ADf97AA4ADgAUAA4ADwAKAA4AEP/XAA4AEf/hAA4AEv/2AA4AEwAKAA4AFf/SAA4AFv/xAA4AGP/xAA4AGf+kAA4AGgAUAA4AG//hAA4AHAAUAA4AHQAFAA8ABv/xAA8ABwAUAA8ACAApAA8ACgAfAA8ACwApAA8ADQAAAA8ADgAfAA8ADwAUAA8AEAAAAA8AEQAPAA8AEgAfAA8AEwAKAA8AFAAfAA8AFQAUAA8AFgAKAA8AFwApAA8AGP/2AA8AGQAKAA8AGgAzAA8AHAA4AA8AHQAKABAABP+uABAABwAUABAACAAPABAAC//7ABAADAAfABAADf+fABAAD//7ABAAEAAKABAAEQAKABAAEv/hABAAFP/sABAAFQAKABAAFgAKABAAF//mABAAGP/7ABAAGf+kABAAGgAPABAAGwAUABEABP/NABEABf/xABEABv/hABEABwAKABEACf/7ABEACv/SABEAC//hABEADAAPABEADf/NABEADv/hABEAD//hABEAEAAKABEAEQAKABEAEv/DABEAE//xABEAFP/NABEAFQAKABEAF//NABEAGP/sABEAGf/NABEAGgAKABEAGwAUABEAHP/hABIABP/XABIABf/2ABIABv/xABIABwAUABIACAAuABIACf/sABIACgAzABIACwAzABIADf/XABIADgAzABIADwApABIAEAAaABIAEQAfABIAEgAuABIAEwAKABIAFAAzABIAFQApABIAFv/hABIAFwAzABIAGP/2ABIAGf/xABIAGgA9ABIAG//sABIAHABDABIAHf/7ABMABAAKABMABQAKABMABwAfABMACAAaABMACQAUABMACgAAABMADAAuABMADQAKABMADwAKABMAEQAKABMAEv/hABMAEwAKABMAFP/xABMAFQApABMAFgAUABMAFwAKABMAGAAKABMAGQAKABMAGgAkABMAGwAUABMAHAAKABMAHQAKABQABAAKABQABf+zABQABv+pABQABwAFABQACAAKABQACQAUABQACv/2ABQACwAKABQADQAKABQAD//2ABQAEAAFABQAEQAUABQAEgAKABQAE//hABQAFQAzABQAFgAUABQAFwAPABQAGP+aABQAGQAKABQAG/+kABQAHAAPABQAHf+4ABUABP8pABUABf/xABUABv/xABUABwAKABUACAAAABUACf/2ABUACv/XABUAC//XABUADAAUABUADf8kABUADv/XABUAD//XABUAEAAKABUAEQAKABUAEv/DABUAE//2ABUAFP/XABUAF/+uABUAGP/2ABUAGf9NABUAGgAUABUAGwAfABUAHP/hABUAHQAKABYABwAPABYACAAKABYACQAUABYACv/sABYAC//xABYADAAUABYADQAKABYADv/2ABYAD//sABYAEv/sABYAEwAKABYAFP/mABYAFQA4ABYAFgAPABYAFwAKABYAGP/xABYAGQAPABYAGgAUABYAGwAKABYAHP/2ABcABP+uABcABQAPABcABgAPABcABwAaABcACAAkABcACQAFABcACgAPABcACwAKABcADAAfABcADf+uABcADgAUABcADwAUABcAEAAKABcAEQAKABcAEgAKABcAEwAaABcAFAAKABcAFQAUABcAFgAKABcAFwAPABcAGAAUABcAGf/SABcAGgApABcAGwAUABcAHAAfABcAHQAfABgABAAUABgABf/sABgABv/hABgABwAAABgACQApABgACv/NABgAC//mABgADAAAABgADQAfABgADv/XABgAD//XABgAEP/xABgAEf/2ABgAEv/XABgAE//sABgAFP/IABgAFQAzABgAFgAKABgAFwAKABgAGP/hABgAGQAfABgAGgAfABgAGwAAABgAHP/hABgAHf/2ABkABP/XABkABf+uABkABv+fABkABwAfABkACAAuABkACf+fABkACv/7ABkACwApABkADP/NABkADf/sABkADgAAABkADwAAABkAEAAUABkAEQAfABkAEgAUABkAE//XABkAFP/SABkAFQAfABkAFv/hABkAFwApABkAGP+kABkAGgAzABkAG/+zABkAHAAkABkAHf/DABoABAAUABoABf/DABoABv/NABoABwAKABoACAAfABoACQA4ABoACv/NABoAC//xABoADP/7ABoADQAfABoADv/XABoAD//XABoAEAAKABoAEQAKABoAEv/sABoAE//cABoAFP/XABoAFQBIABoAFgAUABoAFwAUABoAGP/DABoAGQApABoAGgAaABoAG//DABoAHP/2ABoAHf/IABsABP/DABsABwAuABsACAAUABsACQAKABsACv/sABsAC//sABsADAApABsADf+zABsAD//2ABsAEAAKABsAEQAKABsAEv/DABsAEwAKABsAFP/hABsAFQAUABsAFgAKABsAF//DABsAGAAAABsAGf+uABsAGgApABsAGwAUABsAHP/7ABsAHQAUABwABP/2ABwABf/hABwABv/hABwAB//2ABwACP/7ABwACQAUABwACv/xABwAC//sABwADP/xABwADf/2ABwADv/7ABwAD//sABwAEQAAABwAEv/hABwAE//2ABwAFP/hABwAFQAPABwAFgAKABwAF//7ABwAGP/hABwAGQAAABwAGgAUABwAG//2ABwAHf/hAB0ABP9IAB0ABwAKAB0ACAAAAB0ACf/xAB0AC//sAB0ADAAPAB0ADf9NAB0AD//xAB0AEQAAAB0AEv/SAB0AFP/hAB0AFQAFAB0AF//NAB0AGP/7AB0AGf9xAB0AGgAPAB0AGwAPAB4AIAAAAB8AIAAAAB8AIQAAAB8AIgAAACAAIQAAACAAIgAAACAAIwAAACEAIv/xACIAIwAAACIAJAAAACIAJQAAACQAJwAAACUAHgAAACUAIgAAACYAIf/xAAAAAAAAAGAAAABgAAAAYAAAAGAAAADoAAABZAAAAjAAAAKkAAADGAAAA6AAAAQ8AAAExAAABUAAAAWgAAAGMAAABqwAAAdQAAAIFAAACHwAAAjIAAAJHAAACbgAAApcAAAK5AAAC3QAAAvAAAAMSAAADKgAAA0cAAANfAAADbwAAA5sAAAOzAAAD0gAAA/4AAAQnAAAESQAABG0AAASyAAAE1gAABOEAAATsAAAG0AAAQAAACsBgAACAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAB4BbgABAAAAAAAAABUAAAABAAAAAAABAAwAFQABAAAAAAACAAcAIQABAAAAAAADAAwAKAABAAAAAAAEAAwANAABAAAAAAAFAAsAQAABAAAAAAAGAAwASwABAAAAAAAHABsAVwABAAAAAAAIAAwAcgABAAAAAAAJAAwAfgABAAAAAAAKAB8AigABAAAAAAALABgAqQABAAAAAAAMABgAwQABAAAAAAANABUA2QABAAAAAAAOABoA7gADAAEECQAAACoBCAADAAEECQABABgBMgADAAEECQACAA4BSgADAAEECQADABgBWAADAAEECQAEABgBcAADAAEECQAFABYBiAADAAEECQAGABgBngADAAEECQAHADYBtgADAAEECQAIABgB7AADAAEECQAJABgCBAADAAEECQAKAD4CHAADAAEECQALADACWgADAAEECQAMADACigADAAEECQANACoCugADAAEECQAOADQC5FNJTCBPcGVuIEZvbnQgTGljZW5zZXBJcWFEIHFvbHFvU1JlZ3VsYXJwSXFhRCBxb2xxb1NwSXFhRCBxb2xxb1NWZXJzaW9uIDEuMHBJcWFEX3FvbHFvU0NvcHlyaWdodCAyMDE4IERhbmllbCBEYWRhcERhbmllbCBEYWRhcERhbmllbCBEYWRhcEEgc2ltcGxlIEtsaW5nb24gcElxYUQgdHlwZWZhY2VodHRwczovL2dpdGh1Yi5jb20vZGFkYXBodHRwczovL2dpdGh1Yi5jb20vZGFkYXBTSUwgT3BlbiBGb250IExpY2Vuc2VodHRwOi8vc2NyaXB0cy5zaWwub3JnL09GTABTAEkATAAgAE8AcABlAG4AIABGAG8AbgB0ACAATABpAGMAZQBuAHMAZQBwAEkAcQBhAEQAIABxAG8AbABxAG8AUwBSAGUAZwB1AGwAYQByAHAASQBxAGEARAAgAHEAbwBsAHEAbwBTAHAASQBxAGEARAAgAHEAbwBsAHEAbwBTAFYAZQByAHMAaQBvAG4AIAAxAC4AMABwAEkAcQBhAEQAXwBxAG8AbABxAG8AUwBDAG8AcAB5AHIAaQBnAGgAdAAgADIAMAAxADgAIABEAGEAbgBpAGUAbAAgAEQAYQBkAGEAcABEAGEAbgBpAGUAbAAgAEQAYQBkAGEAcABEAGEAbgBpAGUAbAAgAEQAYQBkAGEAcABBACAAcwBpAG0AcABsAGUAIABLAGwAaQBuAGcAbwBuACAAcABJAHEAYQBEACAAdAB5AHAAZQBmAGEAYwBlAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AZABhAGQAYQBwAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AZABhAGQAYQBwAFMASQBMACAATwBwAGUAbgAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlAGgAdAB0AHAAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATAAAAAIAAAAAAAD//gABAAAAAAAAAAAAAAAAAAAAAAAAAAAAKwAAAAEAAgADAQIBAwEEAQUBBgEHAQgBCQEKAQsBDAENAQ4BDwEQAREBEgETARQBFQEWARcBGAEZARoBGwEcAR0BHgEfASABIQEiASMBJAElASYBJwEoB3VuaWY4ZDAHdW5pZjhkMQd1bmlmOGQyB3VuaWY4ZDMHdW5pZjhkNAd1bmlmOGQ1B3VuaWY4ZDYHdW5pZjhkNwd1bmlmOGQ4B3VuaWY4ZDkHdW5pZjhkYQd1bmlmOGRiB3VuaWY4ZGMHdW5pZjhkZAd1bmlmOGRlB3VuaWY4ZGYHdW5pZjhlMAd1bmlmOGUxB3VuaWY4ZTIHdW5pZjhlMwd1bmlmOGU0B3VuaWY4ZTUHdW5pZjhlNgd1bmlmOGU3B3VuaWY4ZTgHdW5pZjhlOQd1bmlmOGYwB3VuaWY4ZjEHdW5pZjhmMgd1bmlmOGYzB3VuaWY4ZjQHdW5pZjhmNQd1bmlmOGY2B3VuaWY4ZjcHdW5pZjhmOAd1bmlmOGY5B3VuaWY4ZmQHdW5pZjhmZQd1bmlmOGZm) format('truetype');
+    font-display: block;
+  }
+  .char-card .big {
+    font-family: 'pIqaD', sans-serif;
+  }
+  .char-card.kanji-card .big {
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  }
+
+  .detail-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .detail-overlay.hidden { display: none; }
+  .detail-panel {
+    background: var(--card); border: 1px solid #444; border-radius: 12px;
+    width: min(560px, 100%); max-height: 92vh; overflow-y: auto; padding: 1.2rem;
+  }
+  .detail-panel h3 { margin: 0 0 .35rem; text-align: center; font-size: 2.6rem; line-height: 1.1; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; margin-top: 1rem; }
+  .detail-meta { font-size: .92rem; color: var(--muted); line-height: 1.55; }
+  .detail-meta strong { color: var(--text); }
+  .lesson-list button, .topic-list button {
+    display: block; width: 100%; text-align: left; background: #252530; border: 1px solid #444;
+    color: var(--text); padding: .75rem .9rem; margin: .35rem 0; border-radius: 6px; cursor: pointer;
+  }
+  .lesson-list button:hover, .topic-list button:hover { border-color: var(--gold); }
+  .lesson-body p { margin: 0 0 .8rem; }
+  .coverage-note { font-size: .85rem; color: var(--muted); margin: .35rem 0 0; }
+
+  /* Stroke order (KanjiVG) — dark theme */
+  .so-wrap { text-align: center; }
+  .so-main { width: min(240px, 70vw); aspect-ratio: 1; background: #101014; border: 1px solid #444; border-radius: 8px; display: block; margin: .5rem auto; }
+  .so-grid { stroke: #333; stroke-width: .5; stroke-dasharray: 2 2; fill: none; }
+  .so-main path, .so-step path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .so-ghost path { stroke: #2a2a32; stroke-width: 3; }
+  .so-ink path { stroke: var(--gold); stroke-width: 3.2; }
+  .so-nums text { font: 7px system-ui, sans-serif; fill: var(--accent); }
+  .so-actions { justify-content: center; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .so-count { margin: .3rem 0 .8rem; font-size: .85rem; color: var(--muted); }
+  .so-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: .35rem; }
+  .so-step { width: 100%; aspect-ratio: 1; background: #121218; border: 1px solid #444; border-radius: 6px; }
+  .so-step .so-done path { stroke: #666; stroke-width: 4; }
+  .so-step .so-new { stroke: var(--accent); stroke-width: 5; }
+  .so-credit { font-size: .78rem; color: var(--muted); margin-top: .8rem; }
+  .so-nums.hidden { display: none; }
+  .detail-anim {
+    display: block; width: 100%; background: transparent; border: none; color: inherit; cursor: pointer; padding: 0;
+  }
+  .so-hero { width: 8rem; height: 8rem; display: block; margin: 0 auto; }
+  .so-hero path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .so-hero .so-ghost path { stroke: #2a2a32; stroke-width: 3.5; }
+  .so-hero .so-ink path { stroke: var(--gold); stroke-width: 3.8; }
+  .detail-anim-hint { display: block; font-size: .72rem; color: var(--muted); margin-top: .25rem; }
+
+  /* Stroke order + checked writing pad (shared with SquirrelGo Alphabets and Klingon) */
+  .glyph-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .glyph-row svg.strokes { margin: 0; }
+  .pad-tabs { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .3rem; }
+  .pad-tabs button { min-width: 2.6rem; font-size: 1.3rem; padding: .2rem .6rem; background: #252530; color: var(--text); border: 1px solid #444; border-radius: 6px; cursor: pointer; }
+  .pad-tabs button.active { border-color: var(--gold); color: var(--gold); }
+  svg.strokes { width: 8rem; height: 8rem; display: block; margin: 0 auto; background: #101014; border: 1px solid #444; border-radius: 8px; }
+  svg.strokes path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  svg.strokes .ghost path { stroke: #2a2a32; stroke-width: 7; }
+  svg.strokes .ink path { stroke: var(--gold); stroke-width: 6.5; }
+  svg.strokes .ink path.now { stroke: var(--accent); }
+  svg.strokes .num { opacity: 0; transition: opacity .2s; }
+  svg.strokes .num.shown { opacity: 1; }
+  svg.strokes .num circle { fill: var(--accent); }
+  svg.strokes .num text { fill: #fff; font: 700 6px system-ui, sans-serif; text-anchor: middle; }
+  .write-pad { width: min(260px, 100%); aspect-ratio: 1; display: block; margin: .5rem auto; background: #f5f1e8; border-radius: 8px; }
+  .pad-msg { text-align: center; min-height: 1.4em; font-size: .9rem; color: var(--muted); margin: .2rem 0; }
+  .pad-msg.good { color: var(--correct); }
+  .pad-msg.bad { color: var(--wrong); }
+  .pad-toggles { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <button type="button" class="scripts-toggle" id="scriptsToggle" aria-expanded="false" aria-controls="sidebar">Scripts</button>
+    <div class="header-titles">
+      <h1 id="appTitle">Character Learner</h1>
+      <p id="appSubtitle">Modular script trainer — Language Student Desk</p>
+    </div>
+  </div>
+</header>
+<div class="app-body" >
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar">
+    <h3 id="sidebarTitle">Scripts</h3>
+    <div class="script-select" id="scriptSelect"></div>
+  </aside>
+  <div class="main-content" >
+    <div class="mode-nav hidden" id="modeNav">
+      <button class="active" data-mode="learn">Learn</button>
+      <button data-mode="quiz">Quiz</button>
+      <button data-mode="flash">Flashcards</button>
+      <button data-mode="lessons" id="lessonsBtn" style="display:none">Lessons</button>
+      <button data-mode="topics" id="topicsBtn" style="display:none">Topics</button>
+      <button data-mode="groups" id="groupsBtn" style="display:none">On-yomi Groups</button>
+    </div>
+
+    <div id="learnView" class="hidden">
+      <div class="card">
+        <h2 id="scriptTitle">Select a script</h2>
+        <div class="progress-summary" id="progressSummary"></div>
+        <div class="layout-toggle hidden" id="layoutToggle">
+          <button class="primary" id="toggleLayoutBtn" onclick="toggleKanaLayout()">Switch to Iroha order</button>
+        </div>
+        <div class="level-select hidden" id="levelSelect">
+          <label>JLPT Level: 
+            <select id="kanjiLevel" onchange="renderGrid(); if(document.getElementById('quizView') && !document.getElementById('quizView').classList.contains('hidden')) startQuiz();">
+              <option value="all">All levels</option>
+              <option value="N5">N5</option>
+              <option value="N4">N4</option>
+              <option value="N3">N3</option>
+              <option value="N2">N2</option>
+              <option value="N1">N1</option>
+              <option value="post-N1">post-N1 (not in Jōyō set)</option>
+            </select>
+          </label>
+        </div>
+        <div class="char-grid" id="charGrid"></div>
+      </div>
+      
+    </div>
+
+    <div id="quizView" class="hidden">
+      <div class="card">
+        <h2>Recognition Quiz</h2>
+        <div class="progress"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+        <div id="quizArea">
+          <p id="quizQuestion">Select a script to start.</p>
+          <div id="quizOptions"></div>
+        </div>
+        <p id="quizFeedback"></p>
+        <button class="primary hidden" id="nextBtn">Next</button>
+      </div>
+    </div>
+
+    <div id="flashView" class="hidden">
+      <div class="card" style="text-align:center">
+        <h2>Flashcards</h2>
+        <div class="big-char" id="flashChar">?</div>
+        <div id="flashAnswer" class="hidden">
+          <h3 id="flashRoman"></h3>
+          <p id="flashInfo"></p>
+        </div>
+        <div style="margin-top:1rem">
+          <button class="primary" onclick="flipFlash()">Flip</button>
+          <button class="primary" onclick="nextFlash()">Next</button>
+          <button class="primary" onclick="speak(document.getElementById('flashChar').textContent)">Speak</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="groupsView" class="hidden">
+      <div class="card">
+        <h2>On-yomi Reading Groups</h2>
+        <p>Click a group to see all its members (Nihongo Classroom style).</p>
+        <div id="groupsList"></div>
+        <div id="groupDetail" class="hidden" style="margin-top:1rem; padding:1rem; background:#252530; border-radius:8px;">
+          <button class="primary" onclick="closeGroupDetail()">← Back to groups</button>
+          <h3 id="groupDetailTitle"></h3>
+          <p id="groupDetailNote" class="muted"></p>
+          <div id="groupDetailChars" class="char-grid" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lessonsView" class="hidden">
+      <div class="card">
+        <h2>Beginning Kanji Lessons</h2>
+        <p class="coverage-note">Shared with SquirrelGo Kanji (TenguGo-style path).</p>
+        <div id="lessonIndex" class="lesson-list"></div>
+        <div id="lessonDetail" class="hidden" style="margin-top:1rem;">
+          <button class="primary" onclick="showLessonIndex()">← Back to lessons</button>
+          <h3 id="lessonTitle"></h3>
+          <div id="lessonBody" class="lesson-body"></div>
+          <div id="lessonChars" class="char-grid" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="topicsView" class="hidden">
+      <div class="card">
+        <h2>Quizzes by Topic</h2>
+        <p class="coverage-note">Meaning packets from the SquirrelGo topic catalog.</p>
+        <div id="topicList" class="topic-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="detailOverlay" class="detail-overlay hidden" onclick="if(event.target===this) closeDetail()">
+  <div class="detail-panel" role="dialog" aria-modal="true">
+    <div id="detailHero"></div>
+    <p id="detailRoman" style="text-align:center; color:var(--gold); margin:.2rem 0;"></p>
+    <p id="detailInfo" style="text-align:center; margin:.2rem 0 .6rem;"></p>
+    <div id="detailExtra" class="detail-meta"></div>
+    <div id="formsContainer"></div>
+    <div id="strokePanel" style="margin-top:1rem;"></div>
+    <div class="detail-actions">
+      <button class="primary" type="button" onclick="speak(currentDetailChar && (currentDetailChar.say || currentDetailChar.char))">Speak</button>
+      <button class="primary" type="button" onclick="markLearned()">Mark learned</button>
+      <button class="primary" type="button" onclick="closeDetail()">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  LanguageStudentDesk · Character Learner<br>
+  Your progress is saved in this browser.
+  <span id="kanjiCoverageNote"></span>
+</footer>
+
+<!-- Shared SquirrelGo Kanji curriculum + offline KanjiVG strokes (all 2136 Jōyō) -->
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/strokes.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/js/strokes.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/catalog.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/js/lessons.js"></script>
+<!-- Shared SquirrelGo Klingon pIqaD stroke orders. Klingon's file sets SG_STROKES to
+     one flat table; file it under "klingon" so it sits beside the Alphabets scripts. -->
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/strokes.js"></script>
+<script>window.SG_STROKES = { klingon: window.SG_STROKES };</script>
+<!-- sg-alphabets: written by SquirrelGo-Apps/tools/sync-shared.sh from the Alphabets app's index.html -->
+<!-- Shared SquirrelGo Alphabets: 30 scripts, their stroke orders and recorded sounds,
+     plus the stroke player and checked writing pad below (keys are "<script>|<char>") -->
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/app.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/latin.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/latin.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/latin.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/greek.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/greek.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/greek.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/cyrillic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/cyrillic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/cyrillic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/armenian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/armenian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/armenian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/georgian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/georgian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/georgian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/hangul.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/hangul.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/hangul.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/devanagari.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/devanagari.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/devanagari.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/bengali.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/bengali.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/bengali.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/gurmukhi.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/gurmukhi.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/gurmukhi.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/gujarati.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/gujarati.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/gujarati.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/odia.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/odia.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/odia.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/meetei.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/meetei.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/meetei.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/tamil.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/tamil.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/tamil.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/telugu.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/telugu.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/telugu.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/kannada.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/kannada.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/kannada.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/malayalam.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/malayalam.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/malayalam.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/sinhala.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/sinhala.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/sinhala.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/arabic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/arabic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/arabic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/hebrew.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/hebrew.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/hebrew.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/syriac.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/syriac.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/syriac.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/ethiopic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/ethiopic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/ethiopic.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/tifinagh.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/tifinagh.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/tifinagh.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/cherokee.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/cherokee.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/cherokee.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/syllabics.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/syllabics.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/syllabics.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/mongolian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/mongolian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/mongolian.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/burmese.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/burmese.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/burmese.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/thai.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/thai.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/thai.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/lao.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/lao.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/lao.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/khmer.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/khmer.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/khmer.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/tibetan.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes/tibetan.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio/tibetan.js"></script>
+<!-- /sg-alphabets -->
+<!-- Shared SquirrelGo Kana: hiragana and katakana stroke orders (KanjiVG) and recorded sounds -->
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/strokes/hiragana.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/strokes/katakana.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/audio/hiragana.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/audio/katakana.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/js/strokes.js"></script>
+<script src="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/js/writepad.js"></script>
+<script src="../languages/registry.js"></script>
+<script src="../languages/lsd-lang.js"></script>
+<script>
+let currentScript = null;
+let currentData = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizQuestions = [];
+let flashIndex = 0;
+let currentDetailChar = null;
+let scopedLang = null;
+let kanaLayout = 'gojuon';
+
+const drawerMq = window.matchMedia('(max-width: 480px)');
+function isDrawerLayout() {
+  return drawerMq.matches && !document.getElementById('sidebar')?.classList.contains('hidden');
+}
+function syncDrawerLayoutClass() {
+  document.body.classList.toggle('drawer-layout', drawerMq.matches);
+}
+function setScriptsDrawer(open) {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const toggle = document.getElementById('scriptsToggle');
+  if (!sidebar || !backdrop || !toggle || !isDrawerLayout()) {
+    sidebar?.classList.remove('drawer-open');
+    backdrop?.classList.remove('visible');
+    backdrop?.setAttribute('aria-hidden', 'true');
+    toggle?.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  sidebar.classList.toggle('drawer-open', open);
+  backdrop.classList.toggle('visible', open);
+  backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function openScriptsDrawer() { setScriptsDrawer(true); }
+function closeScriptsDrawer() { setScriptsDrawer(false); }
+function toggleScriptsDrawer() { setScriptsDrawer(!document.getElementById('sidebar')?.classList.contains('drawer-open')); }
+
+function bindScriptsDrawer() {
+  syncDrawerLayoutClass();
+  const toggle = document.getElementById('scriptsToggle');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const sidebar = document.getElementById('sidebar');
+  toggle.onclick = () => toggleScriptsDrawer();
+  backdrop.onclick = () => closeScriptsDrawer();
+  drawerMq.addEventListener('change', () => {
+    syncDrawerLayoutClass();
+    setScriptsDrawer(false);
+  });
+  let touchStartX = null;
+  sidebar.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  sidebar.addEventListener('touchend', (e) => {
+    if (touchStartX == null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (dx < -40) closeScriptsDrawer();
+    touchStartX = null;
+  }, { passive: true });
+}
+
+// ?lang= scopes come from the shared languages/ registry: a language's
+// characterKeys, else any of its writingSystems this tool has (English and
+// Latin list "latin"), else a script id given directly (?lang=greek).
+function langScripts(id) {
+  const meta = (window.LSD_LANGUAGE_REGISTRY || {})[id];
+  if (meta) {
+    const keys = (meta.characterKeys || []).filter(k => SCRIPTS[k]);
+    return keys.length ? keys : (meta.writingSystems || []).filter(k => SCRIPTS[k]);
+  }
+  return SCRIPTS[id] ? [id] : [];
+}
+
+const GOJUON_ROWS = [
+  ["a", "i", "u", "e", "o"],
+  ["ka", "ki", "ku", "ke", "ko"],
+  ["sa", "shi", "su", "se", "so"],
+  ["ta", "chi", "tsu", "te", "to"],
+  ["na", "ni", "nu", "ne", "no"],
+  ["ha", "hi", "fu", "he", "ho"],
+  ["ma", "mi", "mu", "me", "mo"],
+  ["ya", "", "yu", "", "yo"],
+  ["ra", "ri", "ru", "re", "ro"],
+  ["wa", "", "", "", "wo"],
+  ["n", "", "", "", ""]
+];
+
+const IROHA = ["i", "ro", "ha", "ni", "ho", "he", "to", "chi", "ri", "nu", "ru", "wo", "wa", "ka", "yo", "ta", "re", "so", "tsu", "ne", "na", "ra", "mu", "u", "wi", "no", "o", "ku", "ya", "ma", "ke", "fu", "ko", "e", "te", "a", "sa", "ki", "yu", "me", "mi", "shi", "e", "hi", "mo", "se", "su"];
+
+const HANGUL_GROUPS = [
+  { title: "Basic Vowels", chars: ["ㅏ", "ㅐ", "ㅑ", "ㅒ", "ㅓ", "ㅔ", "ㅕ", "ㅖ", "ㅗ", "ㅜ"] },
+  { title: "Basic Consonants", chars: ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"] },
+  { title: "Complex Vowels", chars: ["ㅘ", "ㅙ", "ㅚ", "ㅛ", "ㅝ", "ㅞ", "ㅟ", "ㅠ", "ㅡ", "ㅢ", "ㅣ"] },
+  { title: "Complex Consonants", chars: ["ㄲ", "ㄳ", "ㄵ", "ㄶ", "ㄸ", "ㅀ", "ㅃ", "ㅄ", "ㅆ", "ㅉ"] }
+];
+
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem('lsd-progress') || '{}'); } catch (e) { return {}; }
+}
+function saveProgress(p) { localStorage.setItem('lsd-progress', JSON.stringify(p)); }
+function getScriptProgress(script) {
+  const p = getProgress();
+  return p[script] || { learned: [], bestQuiz: 0 };
+}
+function markCharLearned(script, char) {
+  const p = getProgress();
+  if (!p[script]) p[script] = { learned: [], bestQuiz: 0 };
+  if (!p[script].learned.includes(char)) {
+    p[script].learned.push(char);
+    saveProgress(p);
+  }
+}
+function updateBestQuiz(script, score, total) {
+  const p = getProgress();
+  if (!p[script]) p[script] = { learned: [], bestQuiz: 0 };
+  const pct = Math.round((score / total) * 100);
+  if (pct > p[script].bestQuiz) {
+    p[script].bestQuiz = pct;
+    saveProgress(p);
+  }
+}
+function getAllowedScripts() {
+  if (!scopedLang) return Object.keys(SCRIPTS);
+  return langScripts(scopedLang);
+}
+function isKana() { return currentScript === 'hiragana' || currentScript === 'katakana'; }
+function isHangul() { return currentScript === 'hangul'; }
+function isKanji() { return currentScript === 'kanji'; }
+// Kanji, hanzi and hanja: characters from the shared CJK table (languages/cjk).
+const CJK_SCRIPTS = { kanji: 'Japanese', hanzi: 'Chinese', hanja: 'Korean' };
+function isCjk() { return currentScript in CJK_SCRIPTS; }
+function cjkLevel(c) { return c.level || (c.hsk ? 'HSK ' + c.hsk : ''); }
+// The other traditions that use a character, each with its own reading.
+function otherTraditions(c) {
+  const entry = typeof LSD !== 'undefined' && LSD.cjk ? LSD.cjk(c.char) : null;
+  if (!entry) return [];
+  return Object.entries(entry.readings).filter(([k]) => k !== currentScript).map(([k, r]) => {
+    const reading = k === 'kanji' ? [r.on, r.kun].filter(x => x && x !== '-').join(' · ')
+      : k === 'hanzi' ? r.pinyin || r.roman : r.hangul || r.roman;
+    return `<strong>${CJK_SCRIPTS[k]} (${k}):</strong> ${reading}${r.info ? ' — ' + r.info : ''}`;
+  });
+}
+// Quote a value for an inline onclick='...' handler.
+function jsArg(s) { return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+// Stroke keys for a character in the shared SquirrelGo tables ("<script>|<glyph>").
+// pIqaD is keyed by its romanization; a card such as "Α α" gives one key per letter.
+function strokeKeys(c) {
+  if (!c || isCjk() || typeof Strokes === 'undefined') return [];
+  if (currentScript === 'klingon') return Strokes.has('klingon|' + c.roman) ? ['klingon|' + c.roman] : [];
+  return String(c.char).split(' ').filter(Boolean).map(g => currentScript + '|' + g).filter(k => Strokes.has(k));
+}
+
+function getFilteredData() {
+  if (!isKanji()) return currentData;
+  const level = document.getElementById('kanjiLevel')?.value || 'all';
+  if (level === 'all') return currentData;
+  return currentData.filter(c => c.level === level);
+}
+
+function toggleKanaLayout() {
+  kanaLayout = kanaLayout === 'gojuon' ? 'iroha' : 'gojuon';
+  document.getElementById('toggleLayoutBtn').textContent = kanaLayout === 'gojuon' ? 'Switch to Iroha order' : 'Switch to Gojūon (a-i-u-e-o)';
+  renderGrid();
+}
+
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  scopedLang = (params.get('lang') || '').trim().toLowerCase() || null;
+  const select = document.getElementById('scriptSelect');
+  const allowed = getAllowedScripts();
+  if (scopedLang && allowed.length === 0) {
+    document.getElementById('appSubtitle').textContent = 'Language not found. Falling back to all scripts.';
+    scopedLang = null;
+  }
+  if (scopedLang) {
+    const meta = (window.LSD_LANGUAGE_REGISTRY || {})[scopedLang];
+    const label = meta ? meta.name : (SCRIPTS[scopedLang] ? SCRIPTS[scopedLang].name : scopedLang.charAt(0).toUpperCase() + scopedLang.slice(1));
+    document.getElementById('appTitle').textContent = 'Character Learner — ' + label;
+    document.getElementById('appSubtitle').textContent = 'Scoped to ' + label;
+    document.getElementById('sidebarTitle').textContent = 'Writing systems';
+    if (allowed.length <= 1) {
+      document.getElementById('sidebar').classList.add('hidden');
+      document.getElementById('scriptsToggle').classList.add('hidden-by-scope');
+    }
+  }
+  const scriptsToShow = scopedLang ? allowed : Object.keys(SCRIPTS);
+  scriptsToShow.forEach(key => {
+    if (!SCRIPTS[key]) return;
+    const btn = document.createElement('button');
+    btn.textContent = SCRIPTS[key].name;
+    btn.onclick = () => selectScript(key);
+    select.appendChild(btn);
+  });
+  document.querySelectorAll('.mode-nav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showMode(btn.dataset.mode);
+    });
+  });
+  document.getElementById('nextBtn').onclick = nextQuestion;
+  bindScriptsDrawer();
+  if (scopedLang && allowed.length) {
+    selectScript(allowed[0]);
+  } else if (isDrawerLayout()) {
+    openScriptsDrawer();
+  }
+}
+
+function selectScript(key) {
+  currentScript = key;
+  closeScriptsDrawer();
+  currentData = SCRIPTS[key].chars;
+  document.querySelectorAll('.script-select button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.script-select button').forEach(b => {
+    if (b.textContent === SCRIPTS[key].name) b.classList.add('active');
+  });
+  document.getElementById('modeNav').classList.remove('hidden');
+  const kanji = key === 'kanji';
+  document.getElementById('groupsBtn').style.display = kanji ? 'inline-block' : 'none';
+  document.getElementById('lessonsBtn').style.display = kanji ? 'inline-block' : 'none';
+  document.getElementById('topicsBtn').style.display = kanji ? 'inline-block' : 'none';
+  document.getElementById('layoutToggle').classList.toggle('hidden', !isKana());
+  document.getElementById('levelSelect').classList.toggle('hidden', !isKanji());
+  document.getElementById('scriptTitle').textContent = SCRIPTS[key].name;
+  updateCoverageNote();
+  renderGrid();
+  showMode('learn');
+  if (kanji) {
+    renderGroups();
+    renderLessonIndex();
+    renderTopicList();
+  }
+}
+
+function showMode(mode) {
+  ['learn','quiz','flash','groups','lessons','topics'].forEach(m => {
+    const el = document.getElementById(m + 'View');
+    if (el) el.classList.toggle('hidden', m !== mode);
+  });
+  if (mode === 'quiz') startQuiz();
+  if (mode === 'flash') startFlash();
+  if (mode === 'lessons') showLessonIndex();
+  if (mode === 'topics') renderTopicList();
+  if (mode === 'groups') {
+    document.getElementById('groupsList').style.display = '';
+    document.getElementById('groupDetail')?.classList.add('hidden');
+  }
+}
+
+function updateCoverageNote() {
+  const el = document.getElementById('kanjiCoverageNote');
+  if (!el) return;
+  if (!isKanji()) { el.textContent = ''; return; }
+  const n = SCRIPTS.kanji?.chars?.length || 0;
+  const strokes = (typeof StrokeOrder !== 'undefined' && window.KANJI_STROKES)
+    ? Object.keys(window.KANJI_STROKES).length : 0;
+  el.textContent = strokes >= n ? ` · ${n} Jōyō kanji, each with stroke order` : ` · ${n} Jōyō kanji`;
+}
+
+function cardHTML(c, learnedSet, idx) {
+  let forms = '';
+  if (c.forms) {
+    const f = c.forms;
+    forms = `<div style="font-size:0.7rem; margin-top:0.25rem; color:var(--muted); line-height:1.2;">
+      ${f.isolated || '—'} ${f.initial || '—'} ${f.medial || '—'} ${f.final || '—'}
+    </div>`;
+  }
+  const payload = encodeURIComponent(JSON.stringify({
+    char: c.char, roman: c.roman || '', info: c.info || '', level: c.level || '',
+    on: c.on || '', kun: c.kun || '', radical: c.radical || '', strokes: c.strokes || '',
+    grade: c.grade || '', frequency: c.frequency || '', example: c.example || '', forms: c.forms || null,
+    pinyin: c.pinyin || '', hsk: c.hsk || '', traditional: c.traditional || '', hangul: c.hangul || '',
+    say: c.say || ''
+  }));
+  return `<div class="char-card${isCjk() ? ' kanji-card' : ''} ${learnedSet.has(c.char) ? 'learned' : ''}" data-char="${payload}" onclick="onCardClick(this)">
+    <span class="big">${c.char}</span>
+    <span class="small">${isCjk() ? (c.info || c.roman || '') : (c.roman || '')}</span>
+    ${forms}
+  </div>`;
+}
+
+function onCardClick(el) {
+  try { showDetail(JSON.parse(decodeURIComponent(el.getAttribute('data-char')))); }
+  catch (e) { console.warn(e); }
+}
+
+function renderGrid() {
+  window._cardIdx = 0;
+  const grid = document.getElementById('charGrid');
+  const prog = getScriptProgress(currentScript);
+  const learnedSet = new Set(prog.learned || []);
+  const data = getFilteredData();
+  const byChar = {};
+  data.forEach(c => { byChar[c.char] = c; });
+  const byRoman = {};
+  data.forEach(c => { byRoman[c.roman] = c; });
+
+  grid.className = (isKana() && kanaLayout === 'gojuon') ? 'kana-grid' : 'char-grid';
+
+  let html = '';
+  if (isKana() && kanaLayout === 'gojuon') {
+    GOJUON_ROWS.forEach(row => {
+      row.forEach(roman => {
+        if (!roman || !byRoman[roman]) { html += '<div></div>'; return; }
+        html += cardHTML(byRoman[roman], learnedSet, window._cardIdx++);
+      });
+    });
+  } else if (isKana() && kanaLayout === 'iroha') {
+    IROHA.forEach(roman => {
+      const c = byRoman[roman];
+      if (c) html += cardHTML(c, learnedSet, window._cardIdx++);
+    });
+  } else if (isHangul()) {
+    HANGUL_GROUPS.forEach(group => {
+      const items = group.chars.map(ch => byChar[ch]).filter(Boolean);
+      if (items.length === 0) return;
+      html += `<div class="section-title">${group.title}</div>`;
+      items.forEach(c => { html += cardHTML(c, learnedSet, window._cardIdx++); });
+    });
+    const categorized = new Set(HANGUL_GROUPS.flatMap(g => g.chars));
+    const rest = data.filter(c => !categorized.has(c.char));
+    if (rest.length) {
+      html += `<div class="section-title">Other</div>`;
+      rest.forEach(c => { html += cardHTML(c, learnedSet, window._cardIdx++); });
+    }
+  } else if (data.some(c => c.section)) {
+    let section = null;
+    data.forEach(c => {
+      if (c.section && c.section !== section) {
+        section = c.section;
+        html += `<div class="section-title">${section}</div>`;
+      }
+      html += cardHTML(c, learnedSet, window._cardIdx++);
+    });
+  } else if (isKanji()) {
+    const level = document.getElementById('kanjiLevel')?.value || 'all';
+    if (level === 'all') {
+      const levels = ['N5','N4','N3','N2','N1','post-N1'];
+      levels.forEach(lv => {
+        const items = data.filter(c => c.level === lv);
+        if (!items.length) return;
+        html += `<div class="section-title">${lv}</div>`;
+        items.forEach(c => { html += cardHTML(c, learnedSet, window._cardIdx++); });
+      });
+      const unleveled = data.filter(c => !c.level);
+      if (unleveled.length) {
+        html += `<div class="section-title">Other</div>`;
+        unleveled.forEach((c) => { html += cardHTML(c, learnedSet, window._cardIdx++); });
+      }
+    } else {
+      html = data.map((c, i) => cardHTML(c, learnedSet, i)).join('');
+    }
+  } else if (currentScript === 'hanzi') {
+    for (let lv = 1; lv <= 6; lv++) {
+      const items = data.filter(c => c.hsk === lv);
+      if (!items.length) continue;
+      html += `<div class="section-title">HSK ${lv}</div>`;
+      items.forEach(c => { html += cardHTML(c, learnedSet, window._cardIdx++); });
+    }
+  } else {
+    html = data.map((c, i) => cardHTML(c, learnedSet, i)).join('');
+  }
+
+  grid.innerHTML = html || '<p style="color:var(--muted)">No characters for this selection.</p>';
+  window._gridData = data;
+
+  const summary = document.getElementById('progressSummary');
+  const learnedCount = prog.learned ? prog.learned.filter(ch => data.some(c => c.char === ch)).length : 0;
+  summary.textContent = `Learned: ${learnedCount} / ${data.length}  ·  Best quiz: ${prog.bestQuiz || 0}%`;
+}
+
+function showDetail(c) {
+  currentDetailChar = c;
+  if (typeof StrokeOrder !== 'undefined') StrokeOrder.stop();
+  stopStrokes();
+
+  const hero = document.getElementById('detailHero');
+  const canStroke = isCjk() && typeof StrokeOrder !== 'undefined' && StrokeOrder.has(c.char);
+  const keys = strokeKeys(c);
+  const canWrite = keys.length > 0;
+  if (canStroke) {
+    hero.innerHTML = `<button class="detail-anim" type="button" id="heroStrokes" aria-label="Replay writing animation">${StrokeOrder.hero(c.char)}<span class="detail-anim-hint">Tap character to replay strokes</span></button>`;
+  } else if (canWrite) {
+    hero.innerHTML = `<button class="detail-anim" type="button" id="heroStrokes" aria-label="Replay writing animation"><span class="glyph-row">${keys.map(k => Strokes.svg(k, { numbers: true, cls: 'anim' })).join('')}</span><span class="detail-anim-hint">Tap character to replay strokes</span></button>`;
+  } else {
+    hero.innerHTML = `<h3 style="font-size:3rem;text-align:center;margin:0;">${c.char}</h3>`;
+  }
+
+  document.getElementById('detailRoman').textContent = c.roman || '';
+  document.getElementById('detailInfo').textContent = (c.info || '') + (cjkLevel(c) ? ` (${cjkLevel(c)})` : '');
+  const extra = [];
+  if (c.pinyin) extra.push(`<strong>Pinyin:</strong> ${c.pinyin}`);
+  if (c.traditional) extra.push(`<strong>Traditional:</strong> ${c.traditional}`);
+  if (c.hangul) extra.push(`<strong>Hangul:</strong> ${c.hangul}`);
+  if (c.on) extra.push(`<strong>On:</strong> ${c.on}`);
+  if (c.kun) extra.push(`<strong>Kun:</strong> ${c.kun}`);
+  if (c.radical) extra.push(`<strong>Radical:</strong> ${c.radical}`);
+  if (c.strokes) extra.push(`<strong>Strokes:</strong> ${c.strokes}`);
+  if (c.grade) extra.push(`<strong>Grade:</strong> ${c.grade}`);
+  if (c.frequency) extra.push(`<strong>Frequency:</strong> #${c.frequency}`);
+  if (c.example) extra.push(`<strong>Example:</strong> ${c.example}`);
+  if (isCjk()) {
+    const others = otherTraditions(c);
+    if (others.length) extra.push(`<span class="section-title" style="display:block;margin-top:.6rem">Also used in</span>` + others.join('<br>'));
+  }
+  document.getElementById('detailExtra').innerHTML = extra.join('<br>');
+
+  const formsEl = document.getElementById('formsContainer');
+  if (c.forms) {
+    formsEl.innerHTML = `
+      <h4>Contextual forms</h4>
+      <table class="forms-table">
+        <tr><th>Isolated</th><th>Initial</th><th>Medial</th><th>Final</th></tr>
+        <tr>
+          <td class="form-char">${c.forms.isolated || '—'}</td>
+          <td class="form-char">${c.forms.initial || '—'}</td>
+          <td class="form-char">${c.forms.medial || '—'}</td>
+          <td class="form-char">${c.forms.final || '—'}</td>
+        </tr>
+      </table>`;
+  } else formsEl.innerHTML = '';
+
+  const strokePanel = document.getElementById('strokePanel');
+  if (canStroke) {
+    strokePanel.innerHTML = `<h4 style="margin:.8rem 0 .4rem;">Stroke order</h4>${StrokeOrder.html(c.char)}`;
+  } else if (canWrite) {
+    padKey = keys[0];
+    const tabs = keys.length > 1
+      ? `<div class="pad-tabs">${keys.map((k, i) => `<button type="button" class="${i ? '' : 'active'}" onclick="pickPadKey(${i})">${k.slice(k.indexOf('|') + 1)}</button>`).join('')}</div>`
+      : '';
+    strokePanel.innerHTML = `<h4 style="margin:.8rem 0 .4rem;">Write it</h4>${tabs}
+      <p id="padNote" class="coverage-note" style="text-align:center"></p>
+      <canvas id="writePad" class="write-pad"></canvas>
+      <div id="padMsg" class="pad-msg"></div>
+      <div class="so-actions">
+        <button class="primary" type="button" onclick="writePad && writePad.hint()">Hint</button>
+        <button class="primary" type="button" onclick="writePad && writePad.undo()">Undo</button>
+        <button class="primary" type="button" onclick="mountWritePad()">Clear</button>
+      </div>
+      <div class="pad-toggles">
+        <label><input type="checkbox" id="padGuide" checked onchange="writePad && writePad.setGuide(this.checked)"> Guide</label>
+        <label><input type="checkbox" id="padCheck" checked onchange="mountWritePad()"> Check my strokes</label>
+      </div>`;
+  } else if (isCjk()) {
+    strokePanel.innerHTML = `<p class="coverage-note">No stroke-order data for this character.</p>`;
+  } else {
+    strokePanel.innerHTML = '';
+  }
+
+  document.getElementById('detailOverlay').classList.remove('hidden');
+  if (canStroke) {
+    StrokeOrder.mountHero(document.getElementById('heroStrokes'));
+    StrokeOrder.mount(strokePanel);
+  }
+  if (canWrite) {
+    const heroBtn = document.getElementById('heroStrokes');
+    heroBtn.onclick = () => playStrokes([...heroBtn.querySelectorAll('svg')]);
+    playStrokes([...heroBtn.querySelectorAll('svg')]);
+    mountWritePad();
+  }
+}
+
+// Stroke animation and checked writing pad from the shared SquirrelGo files
+// (Alphabets' js/strokes.js and js/writepad.js; pIqaD data from SquirrelGo Klingon).
+let writePad = null;
+let padKey = null;
+let strokesStop = null;
+// Animate each glyph in turn, like the Alphabets app's lesson cards.
+function playStrokes(svgs) {
+  stopStrokes();
+  let stopped = false;
+  let stopOne = null;
+  const run = (i) => {
+    if (stopped || i >= svgs.length) return;
+    stopOne = Strokes.animate(svgs[i], 90, () => run(i + 1));
+  };
+  run(0);
+  strokesStop = () => { stopped = true; if (stopOne) stopOne(); };
+}
+function stopStrokes() {
+  if (strokesStop) strokesStop();
+  strokesStop = null;
+}
+function pickPadKey(i) {
+  const keys = strokeKeys(currentDetailChar);
+  if (!keys[i]) return;
+  padKey = keys[i];
+  document.querySelectorAll('.pad-tabs button').forEach((b, n) => b.classList.toggle('active', n === i));
+  mountWritePad();
+}
+function mountWritePad() {
+  const old = document.getElementById('writePad');
+  if (!padKey || !old) return;
+  // WritePad.mount sizes the canvas from its layout width, so replace it to remount.
+  const canvas = old.cloneNode(false);
+  old.replaceWith(canvas);
+  const msg = document.getElementById('padMsg');
+  const check = document.getElementById('padCheck').checked;
+  const n = Strokes.count(padKey);
+  document.getElementById('padNote').textContent = `${n} stroke${n === 1 ? '' : 's'}. Follow the numbered order; each stroke is checked as you draw.`;
+  msg.textContent = check ? `Stroke 1 of ${n}` : 'Free drawing: strokes are not checked';
+  msg.className = 'pad-msg';
+  writePad = WritePad.mount(canvas, {
+    key: padKey,
+    guide: document.getElementById('padGuide').checked,
+    check,
+    onStroke(result, i, total) {
+      if (result === 'ok') msg.textContent = i + 1 < total ? `Good. Stroke ${i + 2} of ${total}` : '';
+      else if (result === 'reversed') msg.textContent = `Right shape, wrong direction. Start stroke ${i + 1} from the numbered end.`;
+      else msg.textContent = `That doesn't match stroke ${i + 1}. Press Hint to see where it goes.`;
+      msg.className = `pad-msg ${result === 'ok' ? 'good' : 'bad'}`;
+    },
+    onDone() {
+      msg.textContent = 'Well written!';
+      msg.className = 'pad-msg good';
+    },
+  });
+}
+
+function closeDetail() {
+  if (typeof StrokeOrder !== 'undefined') StrokeOrder.stop();
+  stopStrokes();
+  writePad = null;
+  padKey = null;
+  document.getElementById('detailOverlay').classList.add('hidden');
+  document.getElementById('detailHero').innerHTML = '';
+  document.getElementById('strokePanel').innerHTML = '';
+}
+
+function markLearned() {
+  if (!currentDetailChar || !currentScript) return;
+  markCharLearned(currentScript, currentDetailChar.char);
+  renderGrid();
+  closeDetail();
+}
+
+function startQuiz() {
+  const data = getFilteredData();
+  quizIndex = 0; quizScore = 0;
+  const h2 = document.querySelector('#quizView h2');
+  if (h2) h2.textContent = 'Recognition Quiz';
+  quizQuestions = [...data].sort(() => 0.5 - Math.random()).slice(0, Math.min(12, data.length)).map(c => ({
+    question: isCjk() ? `Choose the meaning of ${c.char}` : `Which character is "${c.roman}"?`,
+    answer: isCjk() ? (c.info || c.roman) : c.char,
+    options: isCjk()
+      ? [c.info || c.roman, ...data.filter(x => x.char !== c.char).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.info || x.roman)].sort(() => 0.5 - Math.random())
+      : [c.char, ...data.filter(x => x.char !== c.char).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.char)].sort(() => 0.5 - Math.random())
+  }));
+  showQuestion();
+}
+function showQuestion() {
+  if (quizIndex >= quizQuestions.length) {
+    updateBestQuiz(currentScript, quizScore, quizQuestions.length);
+    document.getElementById('quizArea').innerHTML = `<h3>Done!</h3><p>Score: ${quizScore} / ${quizQuestions.length}</p>`;
+    document.getElementById('nextBtn').classList.add('hidden');
+    document.getElementById('progressBar').style.width = '100%';
+    renderGrid();
+    return;
+  }
+  const q = quizQuestions[quizIndex];
+  document.getElementById('quizQuestion').textContent = q.question;
+  document.getElementById('quizOptions').innerHTML = q.options.map(opt =>
+    `<button class="quiz-option" onclick="checkAnswer(this, '${jsArg(opt)}', '${jsArg(q.answer)}')">${opt}</button>`
+  ).join('');
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+  document.getElementById('progressBar').style.width = `${(quizIndex / quizQuestions.length) * 100}%`;
+}
+function checkAnswer(btn, chosen, correct) {
+  document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    document.getElementById('quizFeedback').textContent = 'Correct!';
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-option').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    document.getElementById('quizFeedback').textContent = 'Not quite.';
+  }
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextQuestion() { quizIndex++; showQuestion(); }
+function startFlash() { flashIndex = 0; showFlash(); }
+function showFlash() {
+  const data = getFilteredData();
+  const c = data[flashIndex % data.length];
+  if (!c) return;
+  document.getElementById('flashChar').textContent = c.char;
+  document.getElementById('flashRoman').textContent = c.roman;
+  document.getElementById('flashInfo').textContent = (c.info || c.example || '') + (cjkLevel(c) ? ` (${cjkLevel(c)})` : '');
+  document.getElementById('flashAnswer').classList.add('hidden');
+}
+function flipFlash() { document.getElementById('flashAnswer').classList.toggle('hidden'); }
+function nextFlash() { flashIndex++; showFlash(); }
+function renderGroups() {
+  const el = document.getElementById('groupsList');
+  const detail = document.getElementById('groupDetail');
+  if (detail) detail.classList.add('hidden');
+  if (!SCRIPTS.kanji.groups) { el.innerHTML = '<p>No groups defined yet.</p>'; return; }
+  el.innerHTML = SCRIPTS.kanji.groups.map((g, i) => `
+    <div class="group-item" style="margin:0.6rem 0; padding:0.8rem; background:#252530; border-radius:8px; cursor:pointer; border:1px solid #444;" onclick="showGroupDetail(${i})">
+      <strong style="color:var(--gold); font-size:1.1rem;">${g.reading}</strong>
+      <span style="color:var(--muted); font-size:0.85rem; margin-left:0.5rem;">(${g.chars.length})</span>
+      <div style="margin-top:0.3rem; font-size:1.2rem;">${g.chars.map(c => c.char).join(' ')}</div>
+      <small style="color:var(--muted);">${g.note || ''}</small>
+    </div>
+  `).join('');
+}
+
+function closeGroupDetail() {
+  document.getElementById('groupDetail').classList.add('hidden');
+  document.getElementById('groupsList').style.display = '';
+}
+
+function showGroupDetail(index) {
+  const g = SCRIPTS.kanji.groups[index];
+  if (!g) return;
+  document.getElementById('groupsList').style.display = 'none';
+  const detail = document.getElementById('groupDetail');
+  detail.classList.remove('hidden');
+  document.getElementById('groupDetailTitle').textContent = g.reading;
+  document.getElementById('groupDetailNote').textContent = g.note || '';
+  const prog = getScriptProgress('kanji');
+  const learnedSet = new Set(prog.learned || []);
+  document.getElementById('groupDetailChars').innerHTML = g.chars.map(c => {
+    const full = currentData.find(x => x.char === c.char) || c;
+    return cardHTML(full, learnedSet, 0);
+  }).join('');
+}
+
+function showLessonIndex() {
+  document.getElementById('lessonIndex').classList.remove('hidden');
+  document.getElementById('lessonDetail').classList.add('hidden');
+  renderLessonIndex();
+}
+
+function renderLessonIndex() {
+  const el = document.getElementById('lessonIndex');
+  if (!el) return;
+  const lessons = window.DESK_LESSONS;
+  if (!lessons) {
+    el.innerHTML = '<p style="color:var(--muted)">SquirrelGo lessons not loaded (check relative path to SquirrelGo-Apps).</p>';
+    return;
+  }
+  const items = [lessons.howToUse, ...lessons.beginning];
+  el.innerHTML = items.map(l =>
+    `<button type="button" onclick="openLesson('${l.id}')">${l.title}</button>`
+  ).join('');
+}
+
+function openLesson(id) {
+  const lessons = window.DESK_LESSONS;
+  if (!lessons) return;
+  const lesson = id === 'how_to_use' ? lessons.howToUse : lessons.beginning.find(l => l.id === id);
+  if (!lesson) return;
+  document.getElementById('lessonIndex').classList.add('hidden');
+  document.getElementById('lessonDetail').classList.remove('hidden');
+  document.getElementById('lessonTitle').textContent = lesson.title;
+  document.getElementById('lessonBody').innerHTML = (lesson.body || []).map(p => `<p>${p}</p>`).join('');
+  const prog = getScriptProgress('kanji');
+  const learnedSet = new Set(prog.learned || []);
+  const chars = (lesson.chars || []).map(ch => currentData.find(x => x.char === ch)).filter(Boolean);
+  document.getElementById('lessonChars').innerHTML = chars.map(c => cardHTML(c, learnedSet, 0)).join('');
+}
+
+function renderTopicList() {
+  const el = document.getElementById('topicList');
+  if (!el) return;
+  const topics = window.DESK_CATALOG && window.DESK_CATALOG.topics;
+  if (!topics) {
+    el.innerHTML = '<p style="color:var(--muted)">Topic catalog not loaded.</p>';
+    return;
+  }
+  el.innerHTML = Object.keys(topics).sort().map(t =>
+    `<button type="button" onclick="startTopicQuiz(${JSON.stringify(t)})">${t} <span style="color:var(--muted)">(${topics[t].length})</span></button>`
+  ).join('');
+}
+
+function startTopicQuiz(topicName) {
+  const list = window.DESK_CATALOG?.topics?.[topicName];
+  if (!list?.length) return;
+  const byChar = {};
+  (SCRIPTS.kanji.chars || []).forEach(c => { byChar[c.char] = c; });
+  const data = list.map(ch => byChar[ch]).filter(Boolean);
+  if (data.length < 4) { alert('Not enough characters in this topic for a quiz.'); return; }
+  document.querySelectorAll('.mode-nav button').forEach(b => b.classList.remove('active'));
+  document.querySelector('.mode-nav button[data-mode="quiz"]')?.classList.add('active');
+  ['learn','quiz','flash','groups','lessons','topics'].forEach(m => {
+    document.getElementById(m + 'View')?.classList.toggle('hidden', m !== 'quiz');
+  });
+  quizIndex = 0; quizScore = 0;
+  const h2 = document.querySelector('#quizView h2');
+  if (h2) h2.textContent = `Topic Quiz — ${topicName}`;
+  quizQuestions = [...data].sort(() => 0.5 - Math.random()).slice(0, Math.min(12, data.length)).map(c => {
+    const wrong = data.filter(x => x.char !== c.char).sort(() => 0.5 - Math.random()).slice(0, 3);
+    return {
+      question: `Choose the meaning of ${c.char}`,
+      answer: c.info || c.roman,
+      options: [c.info || c.roman, ...wrong.map(x => x.info || x.roman)].sort(() => 0.5 - Math.random())
+    };
+  });
+  showQuestion();
+}
+
+// Plays the SquirrelGo Alphabets recording when there is one (Cherokee, Inuktitut
+// and others rarely have a system voice), otherwise the browser's speech.
+let speakAudio = null;
+function speak(text) {
+  if (!text) return;
+  const sg = (window.SG_SCRIPT_INFO || {})[currentScript];
+  const clip = sg && ((window.SG_AUDIO || {})[currentScript] || {})[text];
+  if (clip) {
+    if (speakAudio) speakAudio.pause();
+    speakAudio = new Audio(sg.audio + clip);
+    speakAudio.play().catch(() => {});
+    return;
+  }
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = sg ? sg.lang : currentScript === 'arabic' ? 'ar' : currentScript === 'cyrillic' ? 'ru' : currentScript === 'hangul' ? 'ko' : currentScript === 'devanagari' ? 'hi' : currentScript === 'hanzi' ? 'zh-CN' : currentScript === 'hanja' ? 'ko' : 'ja';
+  speechSynthesis.speak(u);
+}
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+
+// Character data lives in languages/<id>/ (data.characters in each meta.json;
+// kanji come from the shared CJK table). Load it one language at a time so the
+// script buttons keep their order, with kanji after the Desk's alphabets, then
+// the SquirrelGo Alphabets scripts, which skip any script a language defined.
+const CHARACTER_ORDER = ['japanese', 'arabic', 'cyrillic', 'hangul', 'hindi', 'klingon'];
+async function loadCharacters() {
+  window.SCRIPTS = window.SCRIPTS || {};
+  const metas = Object.values(window.LSD_LANGUAGE_REGISTRY || {}).filter(m => LSD.has(m, 'characters'));
+  const rank = (m) => { const i = CHARACTER_ORDER.indexOf(m.id); return i < 0 ? CHARACTER_ORDER.length : i; };
+  metas.sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
+  for (const m of metas) {
+    try { await LSD.load(m.id, 'characters'); } catch (e) { console.warn(e); }
+  }
+  for (const key of ['kanji', 'hanzi', 'hanja']) {
+    if (SCRIPTS[key]) { const s = SCRIPTS[key]; delete SCRIPTS[key]; SCRIPTS[key] = s; }
+  }
+  try { await LSD.loadScript('scripts/sg-alphabets.js'); } catch (e) { console.warn(e); }
+}
+loadCharacters().then(init);
+</script></body>
+</html>

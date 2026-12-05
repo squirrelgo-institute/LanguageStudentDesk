@@ -1,0 +1,153 @@
+name: SquirrelGo test APK
+
+# The only way to get an APK outside a release. Started by hand
+# (Actions -> SquirrelGo test APK -> Run workflow); the APK is a run artifact
+# that expires after 7 days. It never creates a release, a tag or a commit.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "App to build"
+        required: true
+        type: choice
+        options:
+          - kokugo
+          - multilingual
+          - kana-native
+          - bopomofo-native
+          - alphabets-native
+          - kanji-native
+          - klingon-native
+          - phrasebook-native
+          - dictionary-native
+          - orthodox-bible-native
+          - lsd-native
+          - programming-native
+          - math-native
+          - electronics-native
+      data_tag:
+        description: "Dictionary only: jmdict-simplified release tag (blank = latest)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      APP: ${{ inputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      # The cache key covers only what decides the downloads: the Gradle
+      # wrapper, plugin and library versions and repositories in the Gradle
+      # files, minus versionCode/versionName, so a release's version bump
+      # keeps the cache. This step is the same in every workflow that uses it.
+      - name: Gradle cache key
+        id: gradle-key
+        shell: bash
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          FP=$(git ls-files ':(glob)native/**/gradle-wrapper.properties' ':(glob)native/**/*.gradle.kts' ':(glob)native/**/*.toml' ':(glob)native/gradle.properties' \
+            | LC_ALL=C sort | while read -r F; do echo "== $F"; grep -vE '^[[:space:]]*version(Code|Name)([[:space:]=(]|$)' "$F" || true; done \
+            | sha256sum | cut -c1-40)
+          echo "key=gradle-deps-v2-$RUNNER_OS-$FP" | tee -a "$GITHUB_OUTPUT"
+      # Gradle and the Android build tools come from one shared cache, filled
+      # once by the "Gradle deps cache" workflow; builds only read it.
+      - name: Restore Gradle cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-key.outputs.key }}
+          restore-keys: |
+            gradle-deps-v2-${{ runner.os }}-
+            gradle-deps-v1-${{ runner.os }}-
+      - name: Pick the app
+        run: |
+          if [ "$APP" = kokugo ] || [ "$APP" = multilingual ] || [ "$APP" = kana-native ] || [ "$APP" = bopomofo-native ] || [ "$APP" = alphabets-native ] || [ "$APP" = kanji-native ] || [ "$APP" = klingon-native ] || [ "$APP" = phrasebook-native ] || [ "$APP" = dictionary-native ] || [ "$APP" = orthodox-bible-native ] || [ "$APP" = lsd-native ] || [ "$APP" = programming-native ] || [ "$APP" = math-native ] || [ "$APP" = electronics-native ]; then
+            SHA=$(git rev-parse --short HEAD)
+            if [ "$APP" = kokugo ]; then
+              MODULE=japanese-dictionary
+              NAME=SquirrelGoKokugoDictionary
+            elif [ "$APP" = multilingual ]; then
+              MODULE=multilingual-dictionary
+              NAME=SquirrelGoMultilingualDictionary
+            elif [ "$APP" = kana-native ]; then
+              MODULE=kana
+              NAME=SquirrelGoKana
+            elif [ "$APP" = bopomofo-native ]; then
+              MODULE=bopomofo
+              NAME=SquirrelGoBopomofo
+            elif [ "$APP" = alphabets-native ]; then
+              MODULE=alphabets
+              NAME=SquirrelGoAlphabets
+            elif [ "$APP" = kanji-native ]; then
+              MODULE=kanji
+              NAME=SquirrelGoKanji
+            elif [ "$APP" = klingon-native ]; then
+              MODULE=klingon
+              NAME=SquirrelGoKlingon
+            elif [ "$APP" = phrasebook-native ]; then
+              MODULE=phrasebook
+              NAME=SquirrelGoPhrasebook
+            elif [ "$APP" = dictionary-native ]; then
+              MODULE=dictionary
+              NAME=SquirrelGoJapaneseDictionary
+            elif [ "$APP" = orthodox-bible-native ]; then
+              MODULE=orthodox-bible
+              NAME=SquirrelGoOrthodoxBible
+            elif [ "$APP" = lsd-native ]; then
+              MODULE=lsd
+              NAME=LanguageStudentDesk
+            elif [ "$APP" = programming-native ]; then
+              MODULE=programming
+              NAME=ProgrammingStudentDesk
+            elif [ "$APP" = math-native ]; then
+              MODULE=math
+              NAME=MathsEduTrainingHelper
+            elif [ "$APP" = electronics-native ]; then
+              MODULE=electronics
+              NAME=ElectronicsStudentDesk
+            else
+              echo "Unknown native app $APP" >&2
+              exit 1
+            fi
+            echo "NATIVE=1" >> "$GITHUB_ENV"
+            echo "NATIVE_MODULE=$MODULE" >> "$GITHUB_ENV"
+            echo "APK_NAME=$NAME-test-$SHA" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "Unknown app $APP" >&2
+          exit 1
+      # Same preparation as the app's compile-only workflow.
+      # The runner image ships the Android SDK; just make sure API 36 is there.
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKMANAGER" "platforms;android-36" "platforms;android-37.0" "build-tools;35.0.0" "build-tools;36.0.0" > /dev/null
+      - name: Download dictionary data for the native dictionary
+        if: inputs.app == 'dictionary-native'
+        env:
+          DATA_TAG: ${{ inputs.data_tag }}
+        run: SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh ${DATA_TAG}
+      - name: Build native test APK
+        if: env.NATIVE == '1'
+        run: |
+          cd native
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          mkdir -p "$RUNNER_TEMP/apk"
+          ./gradlew --no-daemon ":android:${NATIVE_MODULE}:assembleRelease"
+          cp "android/${NATIVE_MODULE}/build/outputs/apk/release/"*.apk "$RUNNER_TEMP/apk/$APK_NAME.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.APK_NAME }}
+          path: ${{ runner.temp }}/apk/${{ env.APK_NAME }}.apk
+          retention-days: 7
+          if-no-files-found: error
