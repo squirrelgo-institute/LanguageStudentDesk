@@ -729,7 +729,7 @@
   "source": "https://ebible.org/details.php?id=eng-lxx2012",
   "testaments": "OT,DC",
   "url": "https://raw.githubusercontent.com/squirelworks/LanguageStudentDesk/orthodox-bible-texts/bibles/eng-lxx2012.js",
-  "size": 3979751
+  "size": 3926206
  },
  {
   "id": "eng-web",
@@ -741,7 +741,7 @@
   "source": "https://ebible.org/details.php?id=eng-web",
   "testaments": "OT,NT,DC",
   "url": "https://raw.githubusercontent.com/squirelworks/LanguageStudentDesk/orthodox-bible-texts/bibles/eng-web.js",
-  "size": 4913638
+  "size": 4913755
  },
  {
   "id": "eng-rv",
