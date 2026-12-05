@@ -124,7 +124,7 @@ jobs:
         if: inputs.app == 'dictionary-native'
         env:
           DATA_TAG: ${{ inputs.data_tag }}
-        run: go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh ${DATA_TAG}
+        run: go/squirrelgo-dictionary/go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh ${DATA_TAG}
       - name: Build native test APK
         if: env.NATIVE == '1'
         run: |

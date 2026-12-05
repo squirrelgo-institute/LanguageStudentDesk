@@ -22,3 +22,12 @@
 [submodule "go/squirrelgo-dictionary"]
 	path = go/squirrelgo-dictionary
 	url = https://github.com/squirrelgo-institute/squirrelgo-dictionary
+[submodule "go/maths-edu-training-helper"]
+	path = go/maths-edu-training-helper
+	url = https://github.com/squirrelgo-institute/maths-edu-training-helper
+[submodule "go/acdc-in-depth"]
+	path = go/acdc-in-depth
+	url = https://github.com/squirrelgo-institute/acdc-in-depth
+[submodule "go/programming-coding-primer"]
+	path = go/programming-coding-primer
+	url = https://github.com/squirrelgo-institute/programming-coding-primer

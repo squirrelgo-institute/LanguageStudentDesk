@@ -51,7 +51,7 @@ jobs:
           python3 native/tools/check_native_versions.py --release
       - name: Download the Japanese-English word list
         shell: bash
-        run: go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh
+        run: go/squirrelgo-dictionary/go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh
       - name: Package
         working-directory: native
         shell: bash

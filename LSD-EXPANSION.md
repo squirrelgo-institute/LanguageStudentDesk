@@ -74,7 +74,7 @@ Operating brief for agents expanding **Language Student Desk** and the **Squirre
 
 | ID | Do this | Why | Seam |
 |----|---------|-----|------|
-| **W4.1** | Programming Learner: define a schema, ship one real language pack (Python is already in `EXTRA_LANGS`) | README admits scaffold; stop shipping empty panels | `programming-learner/` |
+| **W4.1** | Programming Learner: define a schema, ship one real language pack (Python is already in `EXTRA_LANGS`) | README admits scaffold; stop shipping empty panels | `go/programming-coding-primer/programming-learner/` |
 | **W4.2** | Translation Learner: wire real squirrelator or rename/scope the toy matcher honestly | Today it pretends to be Squirrelator with print/loop demos | `translation-learner/` ↔ external squirrelator |
 | **W4.3** | New Desk micro-app only when `scan_tools` + `TOOLS` + README + `?lang=` story are clear | Folder-with-`index.html` is cheap; product quality is not | `LanguageStudentDesk.py` `TOOLS` + root folder |
 | **W4.4** | New SquirrelGo APK only with `www/`, `android/`, workflow, `TOOLS` APK meta, `suite.js`, `sync-shared.sh`, SuiteBridge | Half-wired apps create dead suite entries (see Klingon/Orthodox) | `shared/README.md` checklist |

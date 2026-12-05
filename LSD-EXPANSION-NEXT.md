@@ -78,7 +78,7 @@ Follow-up to `LSD-EXPANSION.md`. Same doctrine. Recurse on remaining seams.
 | **W9.1** | Next Alphabets batch: remaining major scripts (e.g. Amharic already in, next: Burmese, Malayalam done, next candidates: Oriya, Meetei Mayek, Tifinagh, Canadian Aboriginal variants) | Script coverage is the product | `squirrelgo-alphabets/www/data/` |
 | **W9.2** | Hand-fix stroke orders that strokegen got wrong (Georgian, Armenian, Thai tones, etc.) | Machine drafts need human passes | `strokegen/overrides/` |
 | **W9.3** | Translation Learner: more corpora, better near-miss scoring, export practice sets | Network is trained; keep feeding it | `translation-learner/tools/` |
-| **W9.4** | Programming Learner: courses beyond Python (the scaffolded esolangs and Z80) | Only Python is real so far | `programming-learner/` |
+| **W9.4** | Programming Learner: courses beyond Python (the scaffolded esolangs and Z80) | Only Python is real so far | `go/programming-coding-primer/programming-learner/` |
 | **W9.5** | Reference Learner: more card sets from `languages/` and SquirrelGo data | Cards are thin outside the first rounds | `reference-learner/` + `languages/` |
 
 ---

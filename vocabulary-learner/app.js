@@ -534,7 +534,7 @@
         await VocabDictionary.load((n, total) => (status.textContent = "Loading the dictionary… " + Math.round((100 * n) / total) + "%"));
       }
     } catch (e) {
-      status.innerHTML = 'The dictionary data isn\'t built on this computer yet. Run <code>SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh</code> once (it downloads JMdict, about 45 MB), then search again.';
+      status.innerHTML = 'The dictionary data isn\'t built on this computer yet. Run <code>go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh</code> once (it downloads JMdict, about 45 MB), then search again.';
       return;
     }
     const { cards, total } = VocabDictionary.lookup(q);

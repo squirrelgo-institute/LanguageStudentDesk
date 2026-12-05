@@ -7,12 +7,11 @@
 // The SquirrelGo mobile apps' data files are plain scripts that set globals,
 // so they load over file:// as well as from the Desk's local server.
 (() => {
-  const APPS = "../SquirrelGo-Apps/";
-  const KANA = APPS + "squirrelgo-characters/squirrelgo-kana/www/data/kana.js";
-  const ALPHA = APPS + "squirrelgo-characters/squirrelgo-alphabets/www/data/";
-  const KANJI = APPS + "squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js";
-  const PHRASES = APPS + "squirrelgo-phrasebook/www/data/packs.js";
-  const ROMAJI = APPS + "squirrelgo-phrasebook/www/js/romaji.js";
+  const KANA = "../go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/kana.js";
+  const ALPHA = "../go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/";
+  const KANJI = "../go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js";
+  const PHRASES = "../go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/data/packs.js";
+  const ROMAJI = "../go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js";
 
   // The kana and alphabet files both write window.SG_SCRIPTS, so each is
   // loaded into a fresh array and the result kept per file.

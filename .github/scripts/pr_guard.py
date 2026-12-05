@@ -12,7 +12,7 @@ Checks, all against the merge base with main (the same diff GitHub squashes):
    because of a merge commit is a lost conflict resolution, so the PR fails.
    This holds whatever the merge history looks like.
 2. Scope. A "Scope:" line in the PR body lists the folders or files the PR may
-   change, e.g. "Scope: programming-learner/, README.md". Any other changed
+   change, e.g. "Scope: go/programming-coding-primer/programming-learner/, README.md". Any other changed
    file fails. Without the line, the scope is the top-level folders the
    branch's own commits touched (reported, not enforced).
 3. Mass deletion. Deleting more than DELETE_LIMIT files needs the

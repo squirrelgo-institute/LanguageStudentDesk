@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
-const jsDir = path.join(root, "SquirrelGo-Apps/squirrelgo-dictionary/www/js");
+const jsDir = path.join(root, "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www/js");
 const sandbox = { window: {} };
 for (const name of ["kana.js", "deinflect.js"]) {
   vm.runInNewContext(fs.readFileSync(path.join(jsDir, name), "utf8"), sandbox, { filename: name });

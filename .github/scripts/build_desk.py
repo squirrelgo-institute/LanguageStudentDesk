@@ -23,7 +23,7 @@ NAME = "LanguageStudentDesk"
 SKIP_DIRS = {".git", ".github", "android", "node_modules", "__pycache__", "build", "dist"}
 # Generated folders that git ignores but the Desk needs. The workflow builds
 # them before this script runs; each is copied when present.
-GENERATED_DIRS = ["SquirrelGo-Apps/squirrelgo-dictionary/www/data"]
+GENERATED_DIRS = ["go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www/data"]
 
 
 def tracked_files(root):

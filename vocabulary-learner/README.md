@@ -29,7 +29,7 @@ Translation Learner's Meaning web, so cards, sentences and the meaning network s
 
 The SquirrelGo data files are loaded straight from `SquirrelGo-Apps/`, so the apps and the Desk share one copy.
 Dictionary search needs the dictionary data, which is generated rather than committed: run
-`SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh` once.
+`go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh` once.
 
 **Review** uses a simplified SM-2 schedule (`srs.js`): Again / Hard / Good / Easy, learning steps of 1 and 10 minutes,
 then intervals in days. New cards per day and the direction (word → meaning, meaning → word, or both) are settings.

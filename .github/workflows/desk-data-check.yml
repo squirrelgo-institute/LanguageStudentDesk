@@ -16,9 +16,9 @@ on:
       - "resource-learner/**"
       - "translation-learner/**"
       - "language-learner/**"
-      - "programming-learner/**"
-      - "math-learner/**"
-      - "electronics-learner/**"
+      - "go/programming-coding-primer/programming-learner/**"
+      - "go/maths-edu-training-helper/math-learner/**"
+      - "go/acdc-in-depth/electronics-learner/**"
       - "data"
       - ".gitmodules"
       - ".github/workflows/desk-data-check.yml"
@@ -32,9 +32,9 @@ on:
       - "resource-learner/**"
       - "translation-learner/**"
       - "language-learner/**"
-      - "programming-learner/**"
-      - "math-learner/**"
-      - "electronics-learner/**"
+      - "go/programming-coding-primer/programming-learner/**"
+      - "go/maths-edu-training-helper/math-learner/**"
+      - "go/acdc-in-depth/electronics-learner/**"
       - "data"
       - ".gitmodules"
       - ".github/workflows/desk-data-check.yml"
@@ -45,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
+          submodules: recursive
       - name: Data submodule is a commit on squirrel-lang-data main
         run: |
           pinned=$(git -C data rev-parse HEAD)
@@ -78,26 +78,26 @@ jobs:
             resource-learner \
             translation-learner \
             language-learner \
-            programming-learner \
-            math-learner \
-            electronics-learner \
+            go/programming-coding-primer/programming-learner \
+            go/maths-edu-training-helper/math-learner \
+            go/acdc-in-depth/electronics-learner \
             -name '*.js' -print0 | sort -z)
       - name: Programming packs check out
-        run: python3 programming-learner/tools/check_packs.py
+        run: python3 go/programming-coding-primer/programming-learner/tools/check_packs.py
       - name: Math packs check out
-        run: python3 math-learner/tools/check_packs.py
+        run: python3 go/maths-edu-training-helper/math-learner/tools/check_packs.py
       - name: Math packs match the pinned data
-        run: python3 data/tools/gen_math.py --out math-learner/data --check
+        run: python3 data/tools/gen_math.py --out go/maths-edu-training-helper/math-learner/data --check
       - name: Electronics packs check out
-        run: python3 electronics-learner/tools/check_packs.py
+        run: python3 go/acdc-in-depth/electronics-learner/tools/check_packs.py
       - name: Electronics packs match the pinned data
-        run: python3 data/tools/gen_electronics.py --out electronics-learner/data --check
+        run: python3 data/tools/gen_electronics.py --out go/acdc-in-depth/electronics-learner/data --check
       - name: Translation Learner matrix matches the pinned data
         run: python3 data/tools/gen_meaning.py --out translation-learner/data --check
       - name: Translation Learner matrix and language-pair tests
         run: node translation-learner/check.js
       - name: Numerical methods track matches known results
-        run: python3 programming-learner/tools/test_numerical.py
+        run: python3 go/programming-coding-primer/programming-learner/tools/test_numerical.py
       - name: Vocabulary links match the pinned data
         run: python3 data/tools/gen_vocab_links.py --out translation-learner/data --check
       # Informational: print coverage + threshold warnings. Drill validation still

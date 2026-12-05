@@ -1,6 +1,6 @@
 name: Programming Learner Kotlin examples
 
-# Compiles and runs every Kotlin example in programming-learner/data/kotlin.js
+# Compiles and runs every Kotlin example in go/programming-coding-primer/programming-learner/data/kotlin.js
 # with a pinned kotlinc, so the course is checked even where the main data
 # check runs without a Kotlin compiler.
 
@@ -8,15 +8,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "programming-learner/data/kotlin.js"
-      - "programming-learner/tools/run_kotlin.py"
-      - "programming-learner/tools/check_packs.py"
+      - "go/programming-coding-primer/programming-learner/data/kotlin.js"
+      - "go/programming-coding-primer/programming-learner/tools/run_kotlin.py"
+      - "go/programming-coding-primer/programming-learner/tools/check_packs.py"
       - ".github/workflows/programming-kotlin.yml"
   pull_request:
     paths:
-      - "programming-learner/data/kotlin.js"
-      - "programming-learner/tools/run_kotlin.py"
-      - "programming-learner/tools/check_packs.py"
+      - "go/programming-coding-primer/programming-learner/data/kotlin.js"
+      - "go/programming-coding-primer/programming-learner/tools/run_kotlin.py"
+      - "go/programming-coding-primer/programming-learner/tools/check_packs.py"
       - ".github/workflows/programming-kotlin.yml"
 
 env:
@@ -45,7 +45,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, subprocess, sys
           sys.dont_write_bytecode = True
-          tools = pathlib.Path("programming-learner/tools").resolve()
+          tools = pathlib.Path("go/programming-coding-primer/programming-learner/tools").resolve()
           sys.path.insert(0, str(tools))
           import run_kotlin
           if not run_kotlin.AVAILABLE:

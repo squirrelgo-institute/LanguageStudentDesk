@@ -1,6 +1,6 @@
 name: Programming Learner Swift examples
 
-# Compiles and runs every Swift example in programming-learner/data/swift.js
+# Compiles and runs every Swift example in go/programming-coding-primer/programming-learner/data/swift.js
 # with a pinned Swift toolchain, so the course is checked even where the main
 # data check runs without a Swift compiler.
 
@@ -8,15 +8,15 @@ on:
   push:
     branches: [main]
     paths:
-      - "programming-learner/data/swift.js"
-      - "programming-learner/tools/run_swift.py"
-      - "programming-learner/tools/check_packs.py"
+      - "go/programming-coding-primer/programming-learner/data/swift.js"
+      - "go/programming-coding-primer/programming-learner/tools/run_swift.py"
+      - "go/programming-coding-primer/programming-learner/tools/check_packs.py"
       - ".github/workflows/programming-swift.yml"
   pull_request:
     paths:
-      - "programming-learner/data/swift.js"
-      - "programming-learner/tools/run_swift.py"
-      - "programming-learner/tools/check_packs.py"
+      - "go/programming-coding-primer/programming-learner/data/swift.js"
+      - "go/programming-coding-primer/programming-learner/tools/run_swift.py"
+      - "go/programming-coding-primer/programming-learner/tools/check_packs.py"
       - ".github/workflows/programming-swift.yml"
 
 env:
@@ -43,7 +43,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, subprocess, sys
           sys.dont_write_bytecode = True
-          tools = pathlib.Path("programming-learner/tools").resolve()
+          tools = pathlib.Path("go/programming-coding-primer/programming-learner/tools").resolve()
           sys.path.insert(0, str(tools))
           import run_swift
           if not run_swift.AVAILABLE:

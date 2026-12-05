@@ -122,7 +122,7 @@ class DeskSettingsTest {
         assertTrue(isDeskMenuUrl("file:///android_asset/www/SquirrelGo-Apps/lsd-suite/www/index.html"))
         assertTrue(isDeskMenuUrl("file:///android_asset/www/SquirrelGo-Apps/lsd-suite/index.html"))
         assertFalse(isDeskMenuUrl("file:///android_asset/www/klingon/index.html"))
-        assertFalse(isDeskMenuUrl("file:///android_asset/www/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/index.html"))
+        assertFalse(isDeskMenuUrl("file:///android_asset/www/go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/index.html"))
         assertFalse(isDeskMenuUrl("https://example.com/android_asset/www/index.html"))
         assertTrue(isDeskMenuUrl("http://127.0.0.1:43123/index.html"))
         assertTrue(isDeskMenuUrl("http://127.0.0.1:9/SquirrelGo-Apps/lsd-suite/www/index.html"))

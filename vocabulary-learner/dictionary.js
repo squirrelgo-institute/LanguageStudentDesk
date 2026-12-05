@@ -2,9 +2,9 @@
 // SquirrelGo Japanese-English Dictionary's offline JMdict data and its own
 // search code (romaji, kana, kanji, conjugated forms and English).
 // The data is generated, not committed: build it once with
-//   SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh
+//   go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh
 (() => {
-  const DICT = "../SquirrelGo-Apps/squirrelgo-dictionary/www/";
+  const DICT = "../go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www/";
   const lines = [];
   const forms = [];
   const glossLower = [];

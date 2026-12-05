@@ -13,9 +13,9 @@ on:
       - "go/**"
       - "languages/features.js"
       - "languages/registry.js"
-      - "programming-learner/**"
-      - "math-learner/**"
-      - "electronics-learner/**"
+      - "go/programming-coding-primer/programming-learner/**"
+      - "go/maths-edu-training-helper/math-learner/**"
+      - "go/acdc-in-depth/electronics-learner/**"
   pull_request:
     paths:
       - "native/**"
@@ -24,9 +24,9 @@ on:
       - "go/**"
       - "languages/features.js"
       - "languages/registry.js"
-      - "programming-learner/**"
-      - "math-learner/**"
-      - "electronics-learner/**"
+      - "go/programming-coding-primer/programming-learner/**"
+      - "go/maths-edu-training-helper/math-learner/**"
+      - "go/acdc-in-depth/electronics-learner/**"
 
 permissions:
   contents: read

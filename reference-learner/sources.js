@@ -9,13 +9,12 @@
 // The app data files are plain scripts that set globals, so they load over
 // file:// as well as from the Desk's local server.
 (() => {
-  const APPS = "../SquirrelGo-Apps/";
-  const ALPHA_WWW = APPS + "squirrelgo-characters/squirrelgo-alphabets/www/";
+  const ALPHA_WWW = "../go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/";
   const ALPHA = ALPHA_WWW + "data/";
-  const KANA = APPS + "squirrelgo-characters/squirrelgo-kana/www/data/kana.js";
-  const KLINGON = APPS + "squirrelgo-characters/squirrelgo-klingon/www/data/klingon.js";
-  const PHRASES = APPS + "squirrelgo-phrasebook/www/data/packs.js";
-  const ROMAJI = APPS + "squirrelgo-phrasebook/www/js/romaji.js";
+  const KANA = "../go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/kana.js";
+  const KLINGON = "../go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/klingon.js";
+  const PHRASES = "../go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/data/packs.js";
+  const ROMAJI = "../go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js";
   // The Alphabets' own script order, used where its index.html can't be read (file://).
   const ALPHA_FILES = ["latin", "greek", "cyrillic", "armenian", "georgian", "hangul", "devanagari", "bengali", "gurmukhi", "gujarati", "tamil", "telugu", "kannada", "malayalam", "sinhala", "arabic", "hebrew", "ethiopic", "cherokee", "syllabics", "mongolian", "thai", "lao", "khmer", "tibetan"];
 
@@ -185,7 +184,7 @@
     if (!key) return [];
     await LSD.loadScript(ROMAJI);
     await LSD.loadScript(PHRASES);
-    const link = { href: APPS + "squirrelgo-phrasebook/www/index.html", label: "Open the SquirrelGo Phrasebook" };
+    const link = { href: "../go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/index.html", label: "Open the SquirrelGo Phrasebook" };
     const entries = (window.PHRASEBOOK_PACKS || []).flatMap((pack) =>
       (pack.categories || []).map((cat) => ({
         id: slug("phrasebook-" + pack.id + "-" + cat.title),

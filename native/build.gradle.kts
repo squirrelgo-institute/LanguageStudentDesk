@@ -84,10 +84,10 @@ fun catalogTask(
 
 catalogTask(
     "generateKanaCatalog",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/kana.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/strokes",
+    "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/kana.js",
+    "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/strokes",
     "kana",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/audio",
+    "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/audio",
     "SquirrelGo-Apps/shared/suite.js",
 )
 catalogTask(
@@ -99,10 +99,10 @@ catalogTask(
 )
 catalogTask(
     "generateAlphabetsCatalog",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes",
+    "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data",
+    "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/strokes",
     "alphabets",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio",
+    "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/audio",
     "SquirrelGo-Apps/shared/suite.js",
 )
 
@@ -127,13 +127,13 @@ fun kanjiCatalogTask(name: String, www: String, vararg watched: String) =
 
 kanjiCatalogTask(
     "generateKanjiCatalog",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/catalog.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/words.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/strokes.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/js/lessons.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/css/app.css",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/catalog.js",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/words.js",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/strokes.js",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/js/lessons.js",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/css/app.css",
     "SquirrelGo-Apps/shared/suite.js",
 )
 
@@ -157,11 +157,11 @@ fun klingonCatalogTask(name: String, www: String, vararg watched: String) =
 
 klingonCatalogTask(
     "generateKlingonCatalog",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/klingon.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/strokes.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/app.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/css/app.css",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/klingon.js",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/strokes.js",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/app.js",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/css/app.css",
     "SquirrelGo-Apps/shared/suite.js",
 )
 
@@ -185,12 +185,12 @@ fun phrasebookCatalogTask(name: String, www: String, vararg watched: String) =
 
 phrasebookCatalogTask(
     "generatePhrasebookCatalog",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/data/packs.js",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/data/audio.js",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/js/app.js",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/css/app.css",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/data/packs.js",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/data/audio.js",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/js/app.js",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/css/app.css",
     "SquirrelGo-Apps/shared/suite.js",
 )
 
@@ -217,7 +217,7 @@ deskCatalogTask(
     "generateDeskCatalog",
     "languages/features.js",
     "languages/registry.js",
-    "programming-learner/data/catalog.js",
+    "go/programming-coding-primer/programming-learner/data/catalog.js",
     "SquirrelGo-Apps/lsd-suite/www/index.html",
 )
 
@@ -240,15 +240,15 @@ fun programmingCatalogTask(name: String, vararg watched: String) =
 
 programmingCatalogTask(
     "generateProgrammingCatalog",
-    "programming-learner/data/catalog.js",
-    "programming-learner/sections.js",
+    "go/programming-coding-primer/programming-learner/data/catalog.js",
+    "go/programming-coding-primer/programming-learner/sections.js",
     "languages/features.js",
 )
 
 val packProgrammingLearners = tasks.register<Exec>("packProgrammingLearners") {
     val repo = rootProject.projectDir.parentFile
     val dest = layout.buildDirectory.dir("generated-programming-www/common").get().asFile
-    inputs.dir(repo.resolve("programming-learner"))
+    inputs.dir(repo.resolve("go/programming-coding-primer/programming-learner"))
     inputs.file(repo.resolve("languages/features.js"))
     inputs.file(repo.resolve("languages/lsd-features.js"))
     inputs.file(repo.resolve("languages/lsd-features.css"))
@@ -284,15 +284,15 @@ fun mathCatalogTask(name: String, vararg watched: String) =
 
 mathCatalogTask(
     "generateMathCatalog",
-    "math-learner/data/catalog.js",
-    "math-learner/sections.js",
+    "go/maths-edu-training-helper/math-learner/data/catalog.js",
+    "go/maths-edu-training-helper/math-learner/sections.js",
     "languages/features.js",
 )
 
 val packMathLearners = tasks.register<Exec>("packMathLearners") {
     val repo = rootProject.projectDir.parentFile
     val dest = layout.buildDirectory.dir("generated-math-www/common").get().asFile
-    inputs.dir(repo.resolve("math-learner"))
+    inputs.dir(repo.resolve("go/maths-edu-training-helper/math-learner"))
     inputs.file(repo.resolve("languages/features.js"))
     inputs.file(repo.resolve("languages/lsd-features.js"))
     inputs.file(repo.resolve("languages/lsd-features.css"))
@@ -328,15 +328,15 @@ fun electronicsCatalogTask(name: String, vararg watched: String) =
 
 electronicsCatalogTask(
     "generateElectronicsCatalog",
-    "electronics-learner/data/catalog.js",
-    "electronics-learner/sections.js",
+    "go/acdc-in-depth/electronics-learner/data/catalog.js",
+    "go/acdc-in-depth/electronics-learner/sections.js",
     "languages/features.js",
 )
 
 val packElectronicsLearners = tasks.register<Exec>("packElectronicsLearners") {
     val repo = rootProject.projectDir.parentFile
     val dest = layout.buildDirectory.dir("generated-electronics-www/common").get().asFile
-    inputs.dir(repo.resolve("electronics-learner"))
+    inputs.dir(repo.resolve("go/acdc-in-depth/electronics-learner"))
     inputs.file(repo.resolve("languages/features.js"))
     inputs.file(repo.resolve("languages/lsd-features.js"))
     inputs.file(repo.resolve("languages/lsd-features.css"))
@@ -397,7 +397,7 @@ fun jedCatalogTask(name: String, www: String, vararg watched: String) =
 
 jedCatalogTask(
     "generateJedCatalog",
-    "SquirrelGo-Apps/squirrelgo-dictionary/www",
+    "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www",
     "SquirrelGo-Apps/shared/suite.js",
 )
 

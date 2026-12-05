@@ -2,7 +2,7 @@ package com.squirelworks.lsd.core.deinflect
 
 import kotlinx.serialization.Serializable
 
-// Port of SquirrelGo-Apps/squirrelgo-dictionary/www/js/deinflect.js.
+// Port of go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www/js/deinflect.js.
 // Rule order is the JavaScript insertion order: a match chains before the
 // next rule is tried, and only one extra step, and only when the rule
 // produces い or an ichidan verb.

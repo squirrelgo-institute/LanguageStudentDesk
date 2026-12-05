@@ -23,7 +23,7 @@ Both are builds of one shared `ui/dictionary` module and one `core` (0001's
 ## Decisions (owner, 2026-11-20)
 
 - **The Japanese Dictionary is a new, separate app.** The existing SquirrelGo
-  Dictionary (`SquirrelGo-Apps/squirrelgo-dictionary`, Japanese-English, JED
+  Dictionary (`go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary`, Japanese-English, JED
   style) stays as it is.
 - **Dictionaries come from squirrel-lang-data, as packs that release
   separately**: their own tag series (`dictionaries-vX.Y.Z`), not the data
