@@ -2,7 +2,7 @@
 
 Status: spec for the roadmap (#199, item #196). Each step below lands as its own
 PR. The decision behind it (Nov 4, 2026): all language content lives in one
-repo, [squirelworks/squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data),
+repo, [squirrelgo-institute/squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data),
 which LanguageStudentDesk and squirrelator both pull in as a git submodule at
 `data/`.
 
@@ -101,7 +101,7 @@ and an old version is dropped once no file uses it.
 LanguageStudentDesk adds the data repo as a submodule:
 
 ```
-git submodule add https://github.com/squirelworks/squirrel-lang-data data
+git submodule add https://github.com/squirrelgo-institute/squirrel-lang-data data
 git submodule update --init      # after cloning
 ```
 

@@ -1,4 +1,4 @@
-// Generated from squirrel-lang-data f630198 languages/klingon/characters/ by: python3 data/tools/gen_characters.py --out languages
+// Generated from squirrel-lang-data a1be656 languages/klingon/characters/ by: python3 data/tools/gen_characters.py --out languages
 window.SCRIPTS = window.SCRIPTS || {};
 
 // Actual pIqaD glyphs (PUA, rendered via embedded font).

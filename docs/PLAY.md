@@ -100,7 +100,7 @@ Each pack contains:
 | `screenshots/phone-*.png` | Phone screenshots | 1080 × 1920 PNG (at least 2) |
 
 Privacy policy URL for both apps:
-`https://github.com/squirelworks/LanguageStudentDesk/blob/main/PRIVACY.md`
+`https://github.com/squirrelgo-institute/LanguageStudentDesk/blob/main/PRIVACY.md`
 
 A store listing is pushed once, by hand, never by a release or a push to
 `main`. To change a listing later, edit it in Play Console or run the listing

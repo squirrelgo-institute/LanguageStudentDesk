@@ -238,7 +238,7 @@ the same first step where the servers are reachable.
 
 ## Why not Squirrelator
 
-This folder used to be a browser copy of [squirrelator](https://github.com/squirelworks/squirrelator)'s
+This folder used to be a browser copy of [squirrelator](https://github.com/squirrelgo-institute/squirrelator)'s
 rules: a handful of patterns ("print hello", "count from 1 to 5", "set x to 10") turned into code in
 Python, QuickBASIC and others, with Latin and Klingon output that was the Python code plus a comment.
 Squirrelator is still that rule matcher; it has no human-language translation to wire in, so the tool

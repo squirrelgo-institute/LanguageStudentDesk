@@ -42,7 +42,7 @@ concurrency:
 
 env:
   PACKAGE: com.squirelworks.squirrelator
-  SQUIRRELATOR: squirelworks/squirrelator
+  SQUIRRELATOR: squirrelgo-institute/squirrelator
   # The first version with the phone app on Play. Older releases are skipped.
   FIRST_PLAY_VERSION: "0.1.1"
   INTERNAL_TRACK: ${{ vars.SQUIRRELATOR_INTERNAL_TRACK || 'internal' }}

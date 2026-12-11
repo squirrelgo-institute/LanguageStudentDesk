@@ -2,7 +2,7 @@
 
 Vibe Developer: Brian Hack
 
-Brian Hack publishes the Android apps named below. This policy covers all of them. Contact: [brianhack@hackingcovfefe.com](mailto:brianhack@hackingcovfefe.com). Source and website: https://github.com/squirelworks/LanguageStudentDesk.
+Brian Hack publishes the Android apps named below. This policy covers all of them. Contact: [brianhack@hackingcovfefe.com](mailto:brianhack@hackingcovfefe.com). Source and website: https://github.com/squirrelgo-institute/LanguageStudentDesk.
 
 ## Apps
 

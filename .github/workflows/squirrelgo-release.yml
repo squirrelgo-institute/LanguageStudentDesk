@@ -74,7 +74,7 @@ jobs:
           ref: ${{ needs.check.outputs.sha }}
       - name: Notes
         env:
-          HAS_KEY: ${{ secrets.APK_KEYSTORE_BASE64 != '' }}
+          HAS_KEY: ${{ secrets.UPLOAD_KEYSTORE_BASE64 != '' }}
         run: |
           DATA=$(git ls-tree HEAD data | awk '{print $3}')
           {
@@ -128,7 +128,7 @@ jobs:
       ref: ${{ needs.check.outputs.sha }}
 
   # Native Alphabets. The file name stays SquirrelGoAlphabets.apk. It is signed
-  # with the committed debug key, so APK_KEYSTORE_BASE64 cannot change the
+  # with the committed debug key, so UPLOAD_KEYSTORE_BASE64 cannot change the
   # signature. The Play bundle is a different workflow.
   native-lsd:
     needs: [check, draft, deps]
@@ -176,7 +176,7 @@ jobs:
           if-no-files-found: error
 
   # Native Programming Student Desk. The file name stays ProgrammingStudentDesk.apk.
-  # It is signed with the committed debug key, so APK_KEYSTORE_BASE64 cannot
+  # It is signed with the committed debug key, so UPLOAD_KEYSTORE_BASE64 cannot
   # change the signature. The Play bundle is a different workflow and is not
   # uploaded here. The learner pages stay in the repo; this job only builds
   # the native APK.
@@ -230,7 +230,7 @@ jobs:
         run: cd dist && sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Notes
         env:
-          HAS_KEY: ${{ secrets.APK_KEYSTORE_BASE64 != '' }}
+          HAS_KEY: ${{ secrets.UPLOAD_KEYSTORE_BASE64 != '' }}
         run: |
           DATA=$(git ls-tree HEAD data | awk '{print $3}')
           {

@@ -4,23 +4,23 @@ A copy of the roadmap issues on GitHub, taken 2026-11-14 for the handoff (`HANDO
 
 ## Contents
 
-- [#199 Roadmap: LanguageStudentDesk and SquirrelGo](https://github.com/squirelworks/LanguageStudentDesk/issues/199)
-- [#196 Roadmap: Central data repo (squirrel-lang-data) as a submodule, and a modular framework for every app](https://github.com/squirelworks/LanguageStudentDesk/issues/196)
-- [#198 Roadmap: Content review and testing](https://github.com/squirelworks/LanguageStudentDesk/issues/198)
-- [#201 Roadmap: Keep the language menu simple; turn on more in Settings](https://github.com/squirelworks/LanguageStudentDesk/issues/201)
-- [#188 Roadmap: Audit and fix stroke-order animations in every script](https://github.com/squirelworks/LanguageStudentDesk/issues/188)
-- [#189 Roadmap: Make character sets as complete as possible](https://github.com/squirelworks/LanguageStudentDesk/issues/189)
-- [#200 Roadmap: CJK character variants, regional varieties, historical stages and pronunciation choices](https://github.com/squirelworks/LanguageStudentDesk/issues/200)
-- [#190 Roadmap: Expand vocabulary by level from cited sources](https://github.com/squirelworks/LanguageStudentDesk/issues/190)
-- [#191 Roadmap: Plan grammar lessons by level for every language](https://github.com/squirelworks/LanguageStudentDesk/issues/191)
-- [#192 Roadmap: References and Resources by level, plus a grammar web](https://github.com/squirelworks/LanguageStudentDesk/issues/192)
-- [#194 Roadmap: Translation learner that accepts equivalent phrasings, alpha until then](https://github.com/squirelworks/LanguageStudentDesk/issues/194)
-- [#195 Roadmap: Programming learner sections (modern, older, joke), alphabetical view, more languages and a numerical methods track](https://github.com/squirelworks/LanguageStudentDesk/issues/195)
-- [#197 Roadmap: Native apps instead of WebView shells, if feasible](https://github.com/squirelworks/LanguageStudentDesk/issues/197)
-- [#371 Roadmap: SquirrelGo Japanese Dictionary (Japanese only, native)](https://github.com/squirelworks/LanguageStudentDesk/issues/371)
-- [#372 Roadmap: SquirrelGo Multilingual Dictionary (definitions in the language you pick, native)](https://github.com/squirelworks/LanguageStudentDesk/issues/372)
-- [#281 SquirrelGo Orthodox Bible: first-open notice, and the Patriarchal Text shows without accents](https://github.com/squirelworks/LanguageStudentDesk/issues/281)
-- [#284 Translation Learner (alpha): adding words scores 0% while a wrong noun scores 87%](https://github.com/squirelworks/LanguageStudentDesk/issues/284) (closed)
+- [#199 Roadmap: LanguageStudentDesk and SquirrelGo](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/199)
+- [#196 Roadmap: Central data repo (squirrel-lang-data) as a submodule, and a modular framework for every app](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/196)
+- [#198 Roadmap: Content review and testing](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/198)
+- [#201 Roadmap: Keep the language menu simple; turn on more in Settings](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/201)
+- [#188 Roadmap: Audit and fix stroke-order animations in every script](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/188)
+- [#189 Roadmap: Make character sets as complete as possible](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/189)
+- [#200 Roadmap: CJK character variants, regional varieties, historical stages and pronunciation choices](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/200)
+- [#190 Roadmap: Expand vocabulary by level from cited sources](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/190)
+- [#191 Roadmap: Plan grammar lessons by level for every language](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/191)
+- [#192 Roadmap: References and Resources by level, plus a grammar web](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/192)
+- [#194 Roadmap: Translation learner that accepts equivalent phrasings, alpha until then](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/194)
+- [#195 Roadmap: Programming learner sections (modern, older, joke), alphabetical view, more languages and a numerical methods track](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/195)
+- [#197 Roadmap: Native apps instead of WebView shells, if feasible](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/197)
+- [#371 Roadmap: SquirrelGo Japanese Dictionary (Japanese only, native)](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/371)
+- [#372 Roadmap: SquirrelGo Multilingual Dictionary (definitions in the language you pick, native)](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/372)
+- [#281 SquirrelGo Orthodox Bible: first-open notice, and the Patriarchal Text shows without accents](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/281)
+- [#284 Translation Learner (alpha): adding words scores 0% while a wrong noun scores 87%](https://github.com/squirrelgo-institute/LanguageStudentDesk/issues/284) (closed)
 
 ---
 
@@ -28,7 +28,7 @@ A copy of the roadmap issues on GitHub, taken 2026-11-14 for the handoff (`HANDO
 
 The plan for growing LanguageStudentDesk, the SquirrelGo apps and the Student Desk programs. Each item has its own issue. Every PR says `Part of #<issue>` and follows the merge guidelines (share don't fork, data before shells, Desk and phone stay twins, no implementation notes in the UI, APKs in Releases). Lesson from the last round: **open few, sizeable PRs per repo (one theme each) and merge them one after another**, rather than many small PRs at once.
 
-**Status as of 2026-11-14** (handoff brief: `docs/HANDOFF.md`; suggested order, risks and ideas: `docs/FUTURE-WORK.md`). Language content lives in [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data), pinned at `data/` to the **v0.1.5** tag (#319). The squirrelgo-v0.1.3 release is drafted but unpublished and was built on data v0.1.4, so it wants a refresh before the owner publishes. Every unticked box below is open for the next agent (Cursor or Codex). Tick a box when the PR that finishes it merges, and name the PR on the line.
+**Status as of 2026-11-14** (handoff brief: `docs/HANDOFF.md`; suggested order, risks and ideas: `docs/FUTURE-WORK.md`). Language content lives in [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data), pinned at `data/` to the **v0.1.5** tag (#319). The squirrelgo-v0.1.3 release is drafted but unpublished and was built on data v0.1.4, so it wants a refresh before the owner publishes. Every unticked box below is open for the next agent (Cursor or Codex). Tick a box when the PR that finishes it merges, and name the PR on the line.
 
 ### Foundation (runs alongside everything)
 
@@ -84,7 +84,7 @@ Part of the roadmap, #199. This is the foundation track and runs alongside the c
 
 ### Decision (Nov 4, 2026)
 
-All language content lives in [squirelworks/squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data). LanguageStudentDesk and squirrelator both pull it in as a git submodule at `data/`, pinned to a **tagged release** (v0.1.3, `b6912a0`, as of 2026-11-05). A full checkout is `git clone --recursive`. Content moves out of LSD one type at a time, as a pair of PRs: the data repo PR merges first, then the LSD PR switches the build to read from `data/` and removes the old copy.
+All language content lives in [squirrelgo-institute/squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data). LanguageStudentDesk and squirrelator both pull it in as a git submodule at `data/`, pinned to a **tagged release** (v0.1.3, `b6912a0`, as of 2026-11-05). A full checkout is `git clone --recursive`. Content moves out of LSD one type at a time, as a pair of PRs: the data repo PR merges first, then the LSD PR switches the build to read from `data/` and removes the old copy.
 
 ### Goal
 
@@ -233,7 +233,7 @@ Several stroke-order animations don't look like a person writing the character, 
 
 Every animated character finishes looking like the real character and is drawn in the order and direction a native writer would use.
 
-Stroke files now live in [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data) `strokes/`, and the apps generate their copies from it (#289). Fix strokes there, then bump the pin here.
+Stroke files now live in [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data) `strokes/`, and the apps generate their copies from it (#289). Fix strokes there, then bump the pin here.
 
 ### Checks
 
@@ -309,7 +309,7 @@ Part of the roadmap, #199.
 
 Make the character sets as complete as possible, for both learning and writing practice, once the stroke audit (#188) has a working check. (It does now: the Stroke check workflow.)
 
-Character tables and strokes live in [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data) (`cjk/`, `languages/<id>/characters/`, `strokes/`, `alphabets/`).
+Character tables and strokes live in [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data) (`cjk/`, `languages/<id>/characters/`, `strokes/`, `alphabets/`).
 
 ### Work
 
@@ -415,7 +415,7 @@ Part of the roadmap, #199.
 
 Grow the vocabulary of every language, organized by level, while keeping it to words people actually use.
 
-Vocabulary lives in [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data) `languages/<id>/vocab.jsonl`. Imports come from a script in its `tools/`, with the source and license in `SOURCES.md`.
+Vocabulary lives in [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data) `languages/<id>/vocab.jsonl`. Imports come from a script in its `tools/`, with the source and license in `SOURCES.md`.
 
 ### Sources (confirm the license and give attribution before importing any of them)
 
@@ -449,13 +449,13 @@ Every language has level-tagged vocabulary from a cited source, and the CI data 
 
 Part of the roadmap, #199.
 
-**Status 2026-11-14:** the 72-lesson courses shipped (data v0.1.4, pinned here by #312 and in squirrelator by squirelworks/squirrelator#41). Open: the source-limited languages and per-language reviews, for the next agent.
+**Status 2026-11-14:** the 72-lesson courses shipped (data v0.1.4, pinned here by #312 and in squirrelator by squirrelgo-institute/squirrelator#41). Open: the source-limited languages and per-language reviews, for the next agent.
 
 ### Goal
 
 Grammar lessons for every language are planned by level, the way Taiwanese and Korean already are.
 
-Grammar courses live in [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data) `languages/<id>/grammar.json` (`grammar@1`). The Desk generates its files from the pinned data, so new lessons reach the apps with the next data tag and pin bump.
+Grammar courses live in [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data) `languages/<id>/grammar.json` (`grammar@1`). The Desk generates its files from the pinned data, so new lessons reach the apps with the next data tag and pin bump.
 
 ### Work
 
@@ -502,7 +502,7 @@ Grammar courses live in [squirrel-lang-data](https://github.com/squirelworks/squ
   - [ ] Inuktitut (12)
   - [ ] Manipuri (6)
   - [ ] Tamazight (12)
-- [x] Ship the new courses to the apps: data v0.1.4 tag (published 2026-11-05), then the pin bumps in LanguageStudentDesk (#312) and squirrelator (squirelworks/squirrelator#41).
+- [x] Ship the new courses to the apps: data v0.1.4 tag (published 2026-11-05), then the pin bumps in LanguageStudentDesk (#312) and squirrelator (squirrelgo-institute/squirrelator#41).
 - [ ] Review and test each language's grammar, logged in its `REVIEW.md` (see squirrel-lang-data `REVIEWING.md`). Several languages can share one PR.
 - [ ] Japanese: the 42 smaller points still on the plan list.
 
@@ -524,7 +524,7 @@ Make references and resources easy to find for each language and level.
 
 ### Work
 
-- [ ] Collect references and resources for each language, as many as possible, in that language's `reference.json` (now in [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data)).
+- [ ] Collect references and resources for each language, as many as possible, in that language's `reference.json` (now in [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data)).
   - [x] Level cards quoting the official scales: JLPT (data #18), TOPIK (data #20), HSK (data #22), CEFR for French, German, Italian, Greek and Russian (data #30)
   - [x] Aramaic reference cards (data #23)
   - [ ] Every other language
@@ -570,7 +570,7 @@ A simple, predictable translation checker built on the meaning network. Any pair
   - [ ] Latin–English, Greek–English, Russian–English (filled to every row in data v0.1.5)
   - [ ] Every other column in the meaning matrix, as it fills
 - [ ] Remove the "(alpha)" label only for pairs that pass their tests. (Done for Japanese and Korean, #229, #241; `translation-learner/data/tested.js` lists them.)
-- [ ] Use squirrelator's engine for checking and alternatives once its generated coverage report shows the pair is reliable (squirelworks/squirrelator#26), with a PR in each repo naming the other.
+- [ ] Use squirrelator's engine for checking and alternatives once its generated coverage report shows the pair is reliable (squirrelgo-institute/squirrelator#26), with a PR in each repo naming the other.
 
 ### Done when
 
@@ -652,7 +652,7 @@ If it's feasible, stop shipping apps that are only web pages inside a WebView. B
 - [x] Run a short spike to compare options against our constraints (offline use, shared content, Android plus desktop, one codebase if possible). (#206)
 - [x] Write a decision record: Kotlin with Compose Multiplatform, Android and desktop as two builds of the same code. (`docs/decisions/0001-native-apps.md`, #206, #231)
 - [ ] Build one pilot app natively, reading only the shared content.
-  - [x] squirrelator's `native/` translate screen is the first Compose app on this plan, with a hand-started test APK workflow (squirelworks/squirrelator#31, #33, #34)
+  - [x] squirrelator's `native/` translate screen is the first Compose app on this plan, with a hand-started test APK workflow (squirrelgo-institute/squirrelator#31, #33, #34)
   - [ ] An LSD pilot
 - [ ] Migrate the rest app by app, keeping each one shippable at every step.
 

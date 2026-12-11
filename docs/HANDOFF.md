@@ -17,9 +17,9 @@ task list. Tick boxes there as PRs merge. Copies of the roadmaps live in
 
 | Repo | `main` | Latest published release | Unpublished draft | Open PRs | Open issues |
 |---|---|---|---|---|---|
-| squirelworks/LanguageStudentDesk (LSD, the platform home) | `3c504fd` (#319) | **squirrelgo-v0.1.2** (2026-11-04) | squirrelgo-v0.1.3 (data v0.1.4, stale) | none | #188–#201 roadmap, #281 |
-| squirelworks/squirrel-lang-data (all language content) | `ffd03a7` (#109) | **v0.1.5** (2026-11-13) | none | none | none (#56 closed 2026-11-14) |
-| squirelworks/squirrelator (translator engine + apps) | `12a84a4` (#49) | **v0.1.0** | v0.1.1 (data v0.1.4, stale) | none | #25, #26 |
+| squirrelgo-institute/LanguageStudentDesk (LSD, the platform home) | `3c504fd` (#319) | **squirrelgo-v0.1.2** (2026-11-04) | squirrelgo-v0.1.3 (data v0.1.4, stale) | none | #188–#201 roadmap, #281 |
+| squirrelgo-institute/squirrel-lang-data (all language content) | `ffd03a7` (#109) | **v0.1.5** (2026-11-13) | none | none | none (#56 closed 2026-11-14) |
+| squirrelgo-institute/squirrelator (translator engine + apps) | `12a84a4` (#49) | **v0.1.0** | v0.1.1 (data v0.1.4, stale) | none | #25, #26 |
 
 - **Data pins:** LSD (#319) and squirrelator (#49) both pin `data/` to
   `ffd03a7`, the **v0.1.5** tag.
@@ -53,7 +53,7 @@ task list. Tick boxes there as PRs merge. Copies of the roadmaps live in
 ### New repo: squirrel-lang-data (all content lives here now)
 
 - Decided 2026-11-04: all language content moved out of LSD into
-  `squirelworks/squirrel-lang-data`. LSD and squirrelator pull it in as a git
+  `squirrelgo-institute/squirrel-lang-data`. LSD and squirrelator pull it in as a git
   submodule at `data/`, pinned to a **tagged release** (never an untagged
   commit). Clone with `git clone --recursive`.
 - Source format is **JSON for records and JSONL for big lists**, each naming a

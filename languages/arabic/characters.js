@@ -1,4 +1,4 @@
-// Generated from squirrel-lang-data f630198 languages/arabic/characters/ by: python3 data/tools/gen_characters.py --out languages
+// Generated from squirrel-lang-data a1be656 languages/arabic/characters/ by: python3 data/tools/gen_characters.py --out languages
 window.SCRIPTS = window.SCRIPTS || {};
 
 window.SCRIPTS.arabic = {
