@@ -12,12 +12,15 @@ def packDeskAssets = tasks.register("packDeskAssets", Exec) {
     inputs.file(packScript)
     [
         "grammar-learner", "vocabulary-learner", "language-learner",
-        "programming-learner", "legalese-learner", "translation-learner",
+        "go/programming-coding-primer/programming-learner", "legalese-learner", "translation-learner",
         "reference-learner", "resource-learner", "character-learner",
         "klingon", "languages", "SquirrelGo-Apps/lsd-suite/www",
-        "SquirrelGo-Apps/squirrelgo-characters",
-        "SquirrelGo-Apps/squirrelgo-phrasebook/www",
-        "SquirrelGo-Apps/squirrelgo-dictionary/www",
+        "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www",
+        "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www",
+        "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www",
+        "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www",
+        "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www",
+        "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www",
     ].each { inputs.dir(new File(repoRoot, it)) }
     outputs.dir(packedAssets)
     def out = packedAssets.get().asFile

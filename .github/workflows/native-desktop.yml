@@ -36,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          submodules: recursive
           ref: ${{ github.event.release.tag_name || inputs.tag }}
           fetch-depth: 0
           fetch-tags: true
@@ -50,26 +51,14 @@ jobs:
           python3 native/tools/check_native_versions.py --release
       - name: Download the Japanese-English word list
         shell: bash
-        run: SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh
+        run: go/squirrelgo-dictionary/go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh
       - name: Package
         working-directory: native
         shell: bash
         run: |
           if [ -n "${ANDROID_HOME:-}" ]; then echo "sdk.dir=$ANDROID_HOME" > local.properties; fi
           chmod +x gradlew
-          ./gradlew --no-daemon :desktop:japanese-dictionary:packageDistributionForCurrentOS :desktop:multilingual-dictionary:packageDistributionForCurrentOS :desktop:dictionary:packageDistributionForCurrentOS :desktop:kana:packageDistributionForCurrentOS :desktop:bopomofo:packageDistributionForCurrentOS :desktop:alphabets:packageDistributionForCurrentOS :desktop:kanji:packageDistributionForCurrentOS :desktop:klingon:packageDistributionForCurrentOS :desktop:phrasebook:packageDistributionForCurrentOS :desktop:orthodox-bible:packageDistributionForCurrentOS :desktop:lsd:packageDistributionForCurrentOS :desktop:programming:packageDistributionForCurrentOS :desktop:math:packageDistributionForCurrentOS :desktop:electronics:packageDistributionForCurrentOS
-      - name: Release APKs
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -1)
-          { yes || true; } | "$SDKMANAGER" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
-          cd native
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          chmod +x gradlew
-          ./gradlew --no-daemon \
-            :android:japanese-dictionary:assembleRelease \
-            :android:multilingual-dictionary:assembleRelease
+          ./gradlew --no-daemon :desktop:lsd:packageDistributionForCurrentOS
       - name: Attach to the release
         shell: bash
         env:

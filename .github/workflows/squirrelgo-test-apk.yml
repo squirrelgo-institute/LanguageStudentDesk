@@ -11,20 +11,7 @@ on:
         required: true
         type: choice
         options:
-          - kokugo
-          - multilingual
-          - kana-native
-          - bopomofo-native
-          - alphabets-native
-          - kanji-native
-          - klingon-native
-          - phrasebook-native
-          - dictionary-native
-          - orthodox-bible-native
           - lsd-native
-          - programming-native
-          - math-native
-          - electronics-native
       data_tag:
         description: "Dictionary only: jmdict-simplified release tag (blank = latest)"
         required: false
@@ -39,6 +26,8 @@ jobs:
       APP: ${{ inputs.app }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -135,7 +124,7 @@ jobs:
         if: inputs.app == 'dictionary-native'
         env:
           DATA_TAG: ${{ inputs.data_tag }}
-        run: SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh ${DATA_TAG}
+        run: go/squirrelgo-dictionary/go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh ${DATA_TAG}
       - name: Build native test APK
         if: env.NATIVE == '1'
         run: |

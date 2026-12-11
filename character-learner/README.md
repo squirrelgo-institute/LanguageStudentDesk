@@ -11,7 +11,7 @@ Modular character learning tool for Language Student Desk.
   Kannada, Malayalam, Sinhala, Hebrew, Ethiopic, Tifinagh, Cherokee, Inuktitut syllabics,
   Mongolian, Burmese, Thai, Lao, Khmer, Tibetan — the SquirrelGo Alphabets scripts, loaded
   from that app's data files
-- Kanji — full **Jōyō set (2,136)**, identical to [SquirrelGo Kanji](../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/)
+- Kanji — full **Jōyō set (2,136)**, identical to [SquirrelGo Kanji](../go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/)
 - Hanzi — the 1,799 characters of HSK 3.0 levels 1–6, by level, with pinyin and traditional forms (`?lang=chinese`)
 - Hanja — the 1,800 basic hanja for education, with hangul readings, next to Hangul (`?lang=hangul`)
 
@@ -57,16 +57,16 @@ files into Character Learner scripts.
 
 ## Shared SquirrelGo content
 
-Character Learner loads these from `SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/`:
+Character Learner loads these from `go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/`:
 
 - `data/strokes.js` + `js/strokes.js` — writing animations for all 2,136 Jōyō kanji
 - `data/catalog.js` + `js/lessons.js` — topics & beginning lessons
 
-and from `SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/`:
+and from `go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/`:
 
 - `data/strokes.js` — pIqaD stroke order
 
-and from `SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/`:
+and from `go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/`:
 
 - `data/<script>.js` — letters, hints and examples for the scripts the Desk does not define itself
   (`scripts/sg-alphabets.js` turns them into Character Learner scripts)
@@ -80,7 +80,7 @@ The Alphabets `<script>` tags in `index.html` (between the `sg-alphabets` marker
 `SquirrelGo-Apps/tools/sync-shared.sh` from the Alphabets app's own `index.html`, so a new Alphabets
 script shows up here after one sync. CI runs `sync-shared.sh --check` to catch a missed sync.
 
-and from `SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/`:
+and from `go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/`:
 
 - `data/strokes/hiragana.js`, `data/strokes/katakana.js` — kana stroke orders (KanjiVG)
 - `data/audio/hiragana.js`, `data/audio/katakana.js` + `audio/` — recorded kana sounds

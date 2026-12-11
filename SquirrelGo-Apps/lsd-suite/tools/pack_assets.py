@@ -6,7 +6,7 @@ The WebView opens
     file:///android_asset/www/index.html
 
 and every learner keeps the relative paths it already uses in the repo
-(``../languages/...``, ``../SquirrelGo-Apps/...``). The suite menu in git lives
+(``../languages/...``, ``../go/<repo>/SquirrelGo-Apps/...``). The suite menu in git lives
 under ``SquirrelGo-Apps/lsd-suite/www/``; pack_assets copies it to ``www/index.html``
 with paths rooted at the asset ``www/`` tree.
 
@@ -15,6 +15,7 @@ clips. Generated JMdict shards are not in the repo, so they are not packed.
 """
 
 import argparse
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -26,7 +27,8 @@ TREES = [
     "grammar-learner",
     "vocabulary-learner",
     "language-learner",
-    "programming-learner",
+    "go/programming-coding-primer/programming-learner",
+    "go/programming-coding-primer/languages",
     "legalese-learner",
     "translation-learner",
     "reference-learner",
@@ -35,12 +37,12 @@ TREES = [
     "klingon",
     "languages",
     "SquirrelGo-Apps/lsd-suite/www",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www",
-    "SquirrelGo-Apps/squirrelgo-dictionary/www",
+    "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www",
+    "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www",
+    "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www",
 ]
 
 # Present after a successful pack. Paths are under <dest>/www/.
@@ -50,7 +52,7 @@ REQUIRED = [
     "grammar-learner/index.html",
     "vocabulary-learner/index.html",
     "language-learner/index.html",
-    "programming-learner/index.html",
+    "go/programming-coding-primer/programming-learner/index.html",
     "legalese-learner/index.html",
     "translation-learner/index.html",
     "reference-learner/index.html",
@@ -65,14 +67,14 @@ REQUIRED = [
     "languages/learners.css",
     "languages/reference.js",
     "languages/klingon/piqad.css",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/kana.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/audio/hiragana.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/latin.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js",
-    "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/strokes.js",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/data/packs.js",
-    "SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js",
-    "SquirrelGo-Apps/squirrelgo-dictionary/www/js/search.js",
+    "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/kana.js",
+    "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data/audio/hiragana.js",
+    "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data/latin.js",
+    "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js",
+    "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www/data/strokes.js",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/data/packs.js",
+    "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js",
+    "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www/js/search.js",
 ]
 
 
@@ -80,7 +82,7 @@ def skip(repo_rel):
     text = repo_rel.as_posix()
     if "__pycache__" in repo_rel.parts or ".git" in repo_rel.parts:
         return True
-    if text.startswith("SquirrelGo-Apps/squirrelgo-phrasebook/www/audio"):
+    if text.startswith("go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/audio"):
         return True
     if repo_rel.suffix == ".pyc" or repo_rel.name == ".DS_Store":
         return True
@@ -98,7 +100,7 @@ def copy_tree(rel, www):
         base = Path(dirpath)
         dropped = []
         for name in names:
-            if skip((base / name).resolve().relative_to(ROOT)):
+            if skip(Path(os.path.abspath(base / name)).relative_to(ROOT)):
                 dropped.append(name)
         return dropped
 

@@ -23,7 +23,7 @@ side, and the squash-merge then deleted everything main had gained. The
 1. Start a branch from the latest `origin/main`, and stay inside your own
    folders.
 2. Put a `Scope:` line at the top of the PR body naming the folders or files
-   the PR may change, e.g. `Scope: programming-learner/, README.md`. The guard
+   the PR may change, e.g. `Scope: go/programming-coding-primer/programming-learner/, README.md`. The guard
    fails the PR if it changes anything else.
 3. When your PR conflicts with main (you will get a `merge-conflict` comment),
    fix it yourself; the person who owns this repo should never have to:

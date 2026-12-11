@@ -257,9 +257,19 @@ class Tool:
 
 
 def scan_tools():
-    """Folders containing index.html: top level, SquirrelGo-Apps/, and the
-    character trainers under SquirrelGo-Apps/squirrelgo-characters/."""
-    dirs = [BASE, BASE / "SquirrelGo-Apps", BASE / "SquirrelGo-Apps" / "squirrelgo-characters"]
+    """Folders containing index.html: top-level desk tools, SquirrelGo-Apps/
+    (lsd-suite), the Go apps under go/<repo>/SquirrelGo-Apps/, and the math,
+    electronics and programming learners in their own repos."""
+    dirs = [BASE, BASE / "SquirrelGo-Apps"]
+    for repo, tail in (
+        ("squirrelgo-kana", "SquirrelGo-Apps/squirrelgo-characters"),
+        ("squirrelgo-kanji", "SquirrelGo-Apps/squirrelgo-characters"),
+        ("squirrelgo-alphabets", "SquirrelGo-Apps/squirrelgo-characters"),
+        ("squirrelgo-klingon", "SquirrelGo-Apps/squirrelgo-characters"),
+        ("squirrelgo-phrasebook", "SquirrelGo-Apps"),
+        ("squirrelgo-dictionary", "SquirrelGo-Apps"),
+    ):
+        dirs.append(BASE / "go" / repo / tail)
     tools = []
     for d in dirs:
         if not d.is_dir():
@@ -267,6 +277,13 @@ def scan_tools():
         for item in sorted(d.iterdir()):
             if item.is_dir() and not item.name.startswith(".") and (item / "index.html").is_file():
                 tools.append(Tool(item, item / "index.html"))
+    for folder in (
+        BASE / "go/maths-edu-training-helper/math-learner",
+        BASE / "go/acdc-in-depth/electronics-learner",
+        BASE / "go/programming-coding-primer/programming-learner",
+    ):
+        if (folder / "index.html").is_file():
+            tools.append(Tool(folder, folder / "index.html"))
     order = list(TOOLS)
     tools.sort(key=lambda t: (GROUPS.index(t.group),
                               order.index(t.folder.name) if t.folder.name in order else len(order),

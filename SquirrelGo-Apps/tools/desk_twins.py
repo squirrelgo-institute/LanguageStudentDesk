@@ -8,8 +8,8 @@ What it looks after:
   * character-learner/index.html loads the same Alphabets data files, in the
     same order, as the Alphabets app's own index.html (the block between the
     sg-alphabets markers is generated).
-  * Every ../SquirrelGo-Apps/ file the desk twins (character-learner, klingon)
-    load exists.
+  * Every ../go/<repo>/SquirrelGo-Apps/ file the desk twins (character-learner,
+    klingon) load exists.
   * Every app in shared/suite.js is in the launcher's TOOLS under
     "SquirrelGo apps" with the same release tag and APK file, and an APK
     workflow publishes that file to that tag.
@@ -21,27 +21,44 @@ import re
 import sys
 from pathlib import Path
 
-SG = Path(__file__).resolve().parent.parent
-REPO = SG.parent
+REPO = Path(__file__).resolve().parents[2]
+ALPHABETS_REPO = "squirrelgo-alphabets"
 ALPHABETS = "squirrelgo-characters/squirrelgo-alphabets/www/"
 CL = REPO / "character-learner" / "index.html"
 BEGIN = "<!-- sg-alphabets:"
 END = "<!-- /sg-alphabets -->"
 
+# SquirrelGo apps the Desk does not load (not checked out under go/).
+NOT_IN_DESK = {"squirrelgo-bopomofo", "squirrelgo-orthodox-bible"}
+
 problems = []
+
+
+def go_apps(repo, rel=""):
+    """Checkout of a SquirrelGo app: go/<repo>/SquirrelGo-Apps/<rel>."""
+    return REPO / "go" / repo / "SquirrelGo-Apps" / rel
 
 
 def alphabets_block():
     """Character Learner's script tags for the Alphabets data, from the app's index.html."""
-    src = (SG / ALPHABETS / "index.html").read_text(encoding="utf-8")
+    src = (go_apps(ALPHABETS_REPO, ALPHABETS) / "index.html").read_text(encoding="utf-8")
     files = re.findall(r'<script src="(data/[^"]+\.js)"', src)
-    scripts = [f[5:-3] for f in files if f.count("/") == 1 and f != "data/app.js"]
     lines = [
         "<!-- Shared SquirrelGo Alphabets: %d scripts, their stroke orders and recorded sounds,"
-        % len(scripts),
+        % len(files),
         '     plus the stroke player and checked writing pad below (keys are "<script>|<char>") -->',
     ]
-    lines += [f'<script src="../SquirrelGo-Apps/{ALPHABETS}{f}"></script>' for f in files]
+    # Keep the same filter the previous generator used (top-level data/*.js, not data/app.js).
+    script_files = [f for f in files if f.count("/") == 1]
+    lines = [
+        "<!-- Shared SquirrelGo Alphabets: %d scripts, their stroke orders and recorded sounds,"
+        % len([f for f in script_files if f != "data/app.js"]),
+        '     plus the stroke player and checked writing pad below (keys are "<script>|<char>") -->',
+    ]
+    lines += [
+        f'<script src="../go/{ALPHABETS_REPO}/SquirrelGo-Apps/{ALPHABETS}{f}"></script>'
+        for f in files
+    ]
     return lines
 
 
@@ -67,8 +84,8 @@ def sync_character_learner(check):
 
 def check_desk_paths():
     for page in (CL, REPO / "klingon" / "index.html"):
-        for src in re.findall(r'(?:src|href)="(\.\./SquirrelGo-Apps/[^"?#]+)"', page.read_text(encoding="utf-8")):
-            if not (page.parent / src).resolve().is_file():
+        for src in re.findall(r'(?:src|href)="(\.\./go/[^"?#]+)"', page.read_text(encoding="utf-8")):
+            if not (page.parent / src).is_file():
                 problems.append(f"{page.relative_to(REPO)}: {src} does not exist")
 
 
@@ -82,7 +99,7 @@ def check_launcher():
         problems.append("LanguageStudentDesk.py: TOOLS not found")
         return
 
-    suite = (SG / "shared" / "suite.js").read_text(encoding="utf-8")
+    suite = (REPO / "SquirrelGo-Apps" / "shared" / "suite.js").read_text(encoding="utf-8")
     apps = re.findall(r'\{ id: "([^"]+)".*?tag: "([^"]*)", apk: "([^"]*)",\s*web: "([^"]+)"', suite, re.S)
     if not apps:
         problems.append("shared/suite.js: no APPS entries found")
@@ -91,9 +108,12 @@ def check_launcher():
     for app_id, tag, apk, web in apps:
         folder = Path(web).parent.parent
         in_suite.add(folder.name)
-        if not (SG / web).is_file():
+        if folder.name in NOT_IN_DESK:
+            continue
+        root = go_apps(folder.name)
+        if not (root / web).is_file():
             problems.append(f"suite.js {app_id}: {web} does not exist")
-        if not (SG / folder / "index.html").is_file():
+        if not (root / folder / "index.html").is_file():
             problems.append(f"suite.js {app_id}: {folder}/index.html is missing, so the Desk won't list it")
         t = tools.get(folder.name)
         if not t:
@@ -104,8 +124,6 @@ def check_launcher():
             suite_release = (tag, apk) if tag else None
             if t[4] != suite_release:
                 problems.append(f"TOOLS {folder.name}: APK {t[4]} does not match suite.js ({tag}, {apk})")
-        # APKs ship only with platform releases (docs/RELEASES.md), so download
-        # links follow the latest release rather than a per-app build.
         if tag and tag != "latest":
             problems.append(f"suite.js {app_id}: APK link uses tag {tag}; point it at the latest release (tag \"latest\")")
         if tag and not apk.endswith(".apk"):
@@ -114,8 +132,6 @@ def check_launcher():
         if t[2] == "SquirrelGo apps" and name not in in_suite:
             problems.append(f"TOOLS {name}: in 'SquirrelGo apps' but missing from suite.js APPS")
 
-    # Regressed before: a fixed 1100x720 window, and rowheight=28 cutting off
-    # descenders with Linux fonts.
     if "0.88)" not in desk:
         problems.append("LanguageStudentDesk.py: the window no longer opens at 88% of the screen")
     if 'metrics("linespace")' not in desk:

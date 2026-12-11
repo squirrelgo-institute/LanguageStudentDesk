@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-val debugKeystore = rootProject.file("../archive/webview/dictionary/app/debug.keystore")
+val debugKeystore = rootProject.file("../archive/webview/lsd-suite/app/debug.keystore")
 val deskAssets = rootProject.layout.buildDirectory.dir("generated-desk").get().asFile
 val learnerAssets = rootProject.layout.buildDirectory.dir("generated-desk-www/common").get().asFile
 val appVersion = readAppVersion(rootProject.file("versions/lsd.properties"))

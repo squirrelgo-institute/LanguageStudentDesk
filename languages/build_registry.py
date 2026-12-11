@@ -41,7 +41,7 @@ DATA_TOOLS = HERE.parent / "data" / "tools"
 # Content first, so the registry's "data" lists see the files they write.
 GENERATORS = ["gen_vocab.py", "gen_grammar.py", "gen_reference.py", "gen_characters.py", "gen_registry.py"]
 # SquirrelGo Kanji's table. The WebView Android copy is archived, so only www remains.
-KANJI_APP = [HERE.parent / "SquirrelGo-Apps" / "squirrelgo-characters" / "squirrelgo-kanji" / "www" / "data" / "kanji.js"]
+KANJI_APP = []  # the Kanji app regenerates its own kanji.js
 
 TOPICS = {"overview", "script", "sounds", "grammar", "verbs", "numbers", "phrases", "culture"}
 
@@ -131,9 +131,7 @@ def generate(check):
     for tool in GENERATORS:
         cmd = [sys.executable, str(DATA_TOOLS / tool), "--out", str(HERE)] + (["--check"] if check else [])
         status |= subprocess.run(cmd).returncode
-    for tool in ("gen_strokes.py", "gen_alphabets.py"):
-        cmd = [sys.executable, str(DATA_TOOLS / tool), "--apps", str(HERE.parent / "SquirrelGo-Apps")]
-        status |= subprocess.run(cmd + (["--check"] if check else [])).returncode
+    # Stroke and alphabet files are generated in each SquirrelGo app's own repo.
     for app in KANJI_APP:
         cmd = [sys.executable, str(DATA_TOOLS / "gen_characters.py"), "--kanji-app", str(app)] + (["--check"] if check else [])
         status |= subprocess.run(cmd).returncode

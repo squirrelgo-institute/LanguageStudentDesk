@@ -5,7 +5,7 @@
 // scripts/*.js keep their own character list and only borrow the strokes.
 if (typeof SCRIPTS === 'undefined') SCRIPTS = {};
 (() => {
-  const SG_BASE = '../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/';
+  const SG_BASE = '../go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/';
 
   // Hangul double-consonant finals the Alphabets app does not draw: put the
   // two component jamo side by side, each squeezed into half the box.
@@ -50,7 +50,7 @@ if (typeof SCRIPTS === 'undefined') SCRIPTS = {};
   }
 
   // Hiragana and katakana strokes and sounds come from SquirrelGo Kana.
-  const KANA_BASE = '../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/';
+  const KANA_BASE = '../go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/';
   for (const id of ['hiragana', 'katakana']) SG_INFO[id] = { lang: 'ja-JP', dir: '', audio: KANA_BASE + 'audio/' + id + '/' };
 
   window.SG_SCRIPT_INFO = SG_INFO;

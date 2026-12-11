@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "SquirrelGo-Apps/**"
+      - "go/**"
       - "character-learner/**"
       - "klingon/**"
       - "LanguageStudentDesk.py"
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - "SquirrelGo-Apps/**"
+      - "go/**"
       - "character-learner/**"
       - "klingon/**"
       - "LanguageStudentDesk.py"
@@ -22,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       # Every app ships its own copy of the shared/ files, and the desk twins
       # (Character Learner, Klingon, the launcher) follow the apps; make sure
       # none drifted.

@@ -22,7 +22,7 @@ for (const id of fs.readdirSync(langDir).sort()) {
   );
 }
 
-load("SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js");
+load("go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data/kanji.js");
 const kanji = SCRIPTS.kanji.chars.map((k) => [k.char, k.kun && k.kun !== "-" ? k.kun : k.on || "", k.info || ""]);
 
 process.stdout.write(

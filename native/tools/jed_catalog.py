@@ -105,7 +105,7 @@ def main():
     else:
         raise SystemExit(
             "The Japanese-English word list is missing. "
-            "Run SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh before this build."
+            "Run go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/tools/fetch_data.sh before this build."
         )
     dump = lambda name, value: (dest / name).write_text(
         json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n",

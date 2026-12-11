@@ -18,7 +18,7 @@ Open it from the Desk (`python3 LanguageStudentDesk.py`), which serves the repos
 
 ## Shared with SquirrelGo Klingon
 
-The stroke orders and the checked writing pad are loaded from [SquirrelGo Klingon](../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/) rather than copied, so the Desk and the Android app teach the same strokes:
+The stroke orders and the checked writing pad are loaded from [SquirrelGo Klingon](../go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/) rather than copied, so the Desk and the Android app teach the same strokes:
 
 - `www/data/strokes.js`: stroke paths for every letter and numeral
 - `www/js/strokes.js`: SVG drawing, animation and stroke matching

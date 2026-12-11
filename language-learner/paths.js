@@ -6,8 +6,8 @@
 //   (none)                          ticked off by hand
 // Tool paths are relative to the Desk root; ?lang= is added automatically.
 (() => {
-  const KANA = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/index.html";
-  const ALPHA = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/index.html";
+  const KANA = "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/index.html";
+  const ALPHA = "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/index.html";
   const CHARS = "character-learner/index.html";
   const VOCAB = "vocabulary-learner/index.html";
   const GRAMMAR = "grammar-learner/index.html";
@@ -71,7 +71,7 @@
         title: "First sentences",
         steps: [
           { id: "wa-ga", title: "Topic and subject: は and が", text: "The two particles every sentence starts with.", tools: tools(T.grammar), check: { grammar: ["wa", "ga", "wa-ga"] } },
-          { id: "basic-phrases", title: "Survival phrases", text: "Greetings, numbers, directions and emergencies from the Phrasebook's Basic pack.", tools: tools(T.vocab, ["SquirrelGo Phrasebook", "SquirrelGo-Apps/squirrelgo-phrasebook/index.html", true]), check: { vocab: "pb-basic", min: 25 } },
+          { id: "basic-phrases", title: "Survival phrases", text: "Greetings, numbers, directions and emergencies from the Phrasebook's Basic pack.", tools: tools(T.vocab, ["SquirrelGo Phrasebook", "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/index.html", true]), check: { vocab: "pb-basic", min: 25 } },
           { id: "o-ni-de", title: "Objects, places and directions", text: "を, に, へ and で: what, where to, and where it happens.", tools: tools(T.grammar), check: { grammar: ["o", "ni", "e", "de"] } },
         ],
       },
@@ -80,7 +80,7 @@
         steps: [
           { id: "kanji-n5", title: "Your first kanji", text: "The JLPT N5 kanji: numbers, days, people, directions. Learn the meanings in review and the stroke order in SquirrelGo Kanji or the Character Learner.", tools: tools(T.vocab, T.chars), check: { vocab: "kanji-n5", min: 30 } },
           { id: "small-particles", title: "Joining ideas", text: "と, も, の, から/まで and the sentence endings か, よ, ね.", tools: tools(T.grammar), check: { grammar: ["to", "mo", "no", "kara-made", "endings"] } },
-          { id: "mine", title: "Look up ten words", text: "Search the dictionary in the Vocabulary Learner (Add words) and keep ten words you want to know.", tools: tools(T.vocab, ["SquirrelGo Dictionary", "SquirrelGo-Apps/squirrelgo-dictionary/index.html", true]), check: { mine: 10 } },
+          { id: "mine", title: "Look up ten words", text: "Search the dictionary in the Vocabulary Learner (Add words) and keep ten words you want to know.", tools: tools(T.vocab, ["SquirrelGo Dictionary", "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/index.html", true]), check: { mine: 10 } },
         ],
       },
       {

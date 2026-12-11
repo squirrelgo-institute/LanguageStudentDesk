@@ -90,7 +90,7 @@ echo "======== BUILD SquirrelGoKana (native) ========"
 )
 echo "======== BUILD SquirrelGoJapaneseDictionary (native) ========"
 (
-  cd "$ROOT/SquirrelGo-Apps/squirrelgo-dictionary"
+  cd "$ROOT/go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary"
   tools/fetch_data.sh
   cd "$ROOT/native"
   echo "sdk.dir=$SDK" > local.properties

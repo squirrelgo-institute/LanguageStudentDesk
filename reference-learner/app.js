@@ -248,7 +248,7 @@
       return '<div class="card intro"><h2>' + esc(m.name) + (m.nativeName && m.nativeName !== m.name ? '<span class="nat" lang="' + esc(m.speech || "") + '">' + esc(m.nativeName) + "</span>" : "") + "</h2>" +
         '<div class="muted small">' + "Writing system" + (m.language ? " · examples in " + esc(m.language) : "") + "</div>" +
         '<div class="links"><a href="' + esc(LSD.toolUrl("character-learner/index.html", m.script)) + '">Characters →</a>' +
-        '<a href="../SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/index.html">SquirrelGo Alphabets →</a></div></div>';
+        '<a href="../go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/index.html">SquirrelGo Alphabets →</a></div></div>';
     }
     const links = [["Language Learner path", "language-learner/index.html"]];
     if (m.characterKeys && m.characterKeys.length) links.push(["Characters", "character-learner/index.html"]);
@@ -280,7 +280,7 @@
     });
     if (e.html) h += '<div class="html">' + e.html + "</div>";
     if (e.code) h += "<pre><code>" + esc(e.code) + "</code></pre>";
-    if (isProg && e.lang) h += '<p class="small"><a href="' + esc(LSD.toolUrl("programming-learner/index.html", e.lang)) + '">Open in the Programming Learner →</a></p>';
+    if (isProg && e.lang) h += '<p class="small"><a href="' + esc(LSD.toolUrl("go/programming-coding-primer/programming-learner/index.html", e.lang)) + '">Open in the Programming Learner →</a></p>';
     if (e.link) h += '<p class="small"><a href="' + esc(e.link.href) + '">' + esc(e.link.label) + " →</a></p>";
     if (e.tags && e.tags.length) h += '<div class="tags">' + e.tags.map((t) => '<span class="pill" data-tag="' + esc(t) + '">' + esc(t) + "</span>").join("") + "</div>";
     return h + "</article>";

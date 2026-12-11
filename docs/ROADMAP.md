@@ -629,7 +629,7 @@ Each language in the first two sections also gets a category tag (such as **Comp
 
 ### Housekeeping
 
-- [ ] Keep the READMEs free of hardcoded counts and language lists (sweep `programming-learner/README.md` and the root README).
+- [ ] Keep the READMEs free of hardcoded counts and language lists (sweep `go/programming-coding-primer/programming-learner/README.md` and the root README).
 - [ ] Keep the Programming Student Desk Android app a twin of the desktop version.
 - [ ] Move the courses to squirrel-lang-data `programming/<id>/` (#196), so squirrelator's code generators can share the keyword maps.
 

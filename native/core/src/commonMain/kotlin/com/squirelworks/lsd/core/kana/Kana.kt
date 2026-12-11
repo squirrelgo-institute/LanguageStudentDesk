@@ -1,6 +1,6 @@
 package com.squirelworks.lsd.core.kana
 
-// Port of SquirrelGo-Apps/squirrelgo-dictionary/www/js/kana.js.
+// Port of go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www/js/kana.js.
 // The tests replay that file, so the quirks below are the behaviour.
 object Kana {
     private val CONSONANTS = "bcdfghjklmpqrstvwxyz".toSet()

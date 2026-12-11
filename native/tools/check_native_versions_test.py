@@ -57,34 +57,34 @@ def main():
         missing = shared - paths
         if missing:
             raise SystemExit(f"shared paths missing: {missing}")
-    kana_data = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data"
-    kana_audio = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/audio"
+    kana_data = "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/data"
+    kana_audio = "go/squirrelgo-kana/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kana/www/audio"
     bopo_data = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-bopomofo/www/data"
     if kana_data not in kana or kana_audio not in kana:
         raise SystemExit(f"kana generator inputs missing: {sorted(kana)}")
     suite = "SquirrelGo-Apps/shared/suite.js"
-    alpha_data = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data"
-    alpha_audio = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/audio"
+    alpha_data = "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data"
+    alpha_audio = "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/audio"
     if alpha_data not in alpha or alpha_audio not in alpha:
         raise SystemExit(f"alphabets generator inputs missing: {sorted(alpha)}")
     if suite not in alpha:
         raise SystemExit("alphabets is not watching the suite file")
     if kana_data in alpha or bopo_data in alpha:
         raise SystemExit("alphabets is watching another app's WebView files")
-    kanji_data = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data"
-    kanji_lessons = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/js/lessons.js"
+    kanji_data = "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/data"
+    kanji_lessons = "go/squirrelgo-kanji/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-kanji/www/js/lessons.js"
     if kanji_data not in kanji or kanji_lessons not in kanji or suite not in kanji:
         raise SystemExit(f"kanji generator inputs missing: {sorted(kanji)}")
     if kana_data in kanji or bopo_data in kanji or alpha_data in kanji:
         raise SystemExit("kanji is watching another app's WebView files")
     if "native/ui/kanji" not in kanji:
         raise SystemExit("kanji is not watching its module")
-    klingon_www = "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www"
+    klingon_www = "go/squirrelgo-klingon/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-klingon/www"
     if klingon_www not in klingon or suite not in klingon:
         raise SystemExit(f"klingon generator inputs missing: {sorted(klingon)}")
     if kana_data in klingon or kanji_data in klingon:
         raise SystemExit("klingon is watching another app's WebView files")
-    phrasebook_www = "SquirrelGo-Apps/squirrelgo-phrasebook/www"
+    phrasebook_www = "go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www"
     if phrasebook_www not in phrasebook or suite not in phrasebook:
         raise SystemExit(f"phrasebook generator inputs missing: {sorted(phrasebook)}")
     if kana_data in phrasebook or klingon_www in phrasebook:
@@ -163,7 +163,7 @@ def main():
         raise SystemExit("phrasebook ignored a recording change")
     if mod.app_changed("tag", "kana", phrase_file) or mod.app_changed("tag", "klingon", phrase_audio) or mod.app_changed("tag", "orthodox-bible", phrase_audio):
         raise SystemExit("a Phrasebook file marked another app")
-    jed_www = "SquirrelGo-Apps/squirrelgo-dictionary/www"
+    jed_www = "go/squirrelgo-dictionary/SquirrelGo-Apps/squirrelgo-dictionary/www"
     if jed_www not in jed or suite not in jed:
         raise SystemExit(f"dictionary generator inputs missing: {sorted(jed)}")
     if "native/ui/dictionary" not in jed:
@@ -178,18 +178,18 @@ def main():
         raise SystemExit("the Desk shell ignored its feature switches")
     if mod.app_changed("tag", "kana", features) or mod.app_changed("tag", "klingon", features):
         raise SystemExit("Desk feature switches marked a character app")
-    programming_course = diff_of(["programming-learner/data/catalog.js"])
-    if "programming-learner/data/catalog.js" not in programming or not mod.app_changed("tag", "programming", programming_course):
+    programming_course = diff_of(["go/programming-coding-primer/programming-learner/data/catalog.js"])
+    if "go/programming-coding-primer/programming-learner/data/catalog.js" not in programming or not mod.app_changed("tag", "programming", programming_course):
         raise SystemExit("Programming Student Desk ignored its course catalog")
     if mod.app_changed("tag", "kana", programming_course) or mod.app_changed("tag", "math", programming_course) or mod.app_changed("tag", "electronics", programming_course):
         raise SystemExit("a programming course marked another app")
-    math_course = diff_of(["math-learner/data/catalog.js"])
-    if "math-learner/data/catalog.js" not in math or not mod.app_changed("tag", "math", math_course):
+    math_course = diff_of(["go/maths-edu-training-helper/math-learner/data/catalog.js"])
+    if "go/maths-edu-training-helper/math-learner/data/catalog.js" not in math or not mod.app_changed("tag", "math", math_course):
         raise SystemExit("Maths Edu-Training Helper ignored its course catalog")
     if mod.app_changed("tag", "kana", math_course) or mod.app_changed("tag", "programming", math_course) or mod.app_changed("tag", "electronics", math_course):
         raise SystemExit("a math course marked another app")
-    electronics_course = diff_of(["electronics-learner/data/catalog.js"])
-    if "electronics-learner/data/catalog.js" not in electronics or not mod.app_changed("tag", "electronics", electronics_course):
+    electronics_course = diff_of(["go/acdc-in-depth/electronics-learner/data/catalog.js"])
+    if "go/acdc-in-depth/electronics-learner/data/catalog.js" not in electronics or not mod.app_changed("tag", "electronics", electronics_course):
         raise SystemExit("Electronics Student Desk ignored its course catalog")
     if mod.app_changed("tag", "kana", electronics_course) or mod.app_changed("tag", "math", electronics_course):
         raise SystemExit("an electronics course marked another app")

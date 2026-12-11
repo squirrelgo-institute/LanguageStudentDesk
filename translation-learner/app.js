@@ -10,7 +10,7 @@
   const COLUMNS = ["japanese", "hangul", "chinese", "cyrillic", "hindi", "arabic", "greek", "latin", "french", "german", "italian", "hebrew", "thai", "bengali", "tamil", "georgian", "armenian", "klingon"];
   // Shown for a language until its translation tests pass (data/tested.js).
   const ALPHA = '<span class="alpha">(alpha)</span>';
-  const ROMAJI = "../SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js";
+  const ROMAJI = "../go/squirrelgo-phrasebook/SquirrelGo-Apps/squirrelgo-phrasebook/www/js/romaji.js";
   // Vocabulary Learner decks widen the word list for breaking down sentences.
   // Rows are [word, reading, English, note], or [word, English, note] for
   // Klingon/Latin/French/German/Italian (Latin-script decks without a reading column).

@@ -41,7 +41,7 @@ const root = process.argv[1];
 const langsDir = path.join(root, "languages");
 const alphaDir = path.join(
   root,
-  "SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data"
+  "go/squirrelgo-alphabets/SquirrelGo-Apps/squirrelgo-characters/squirrelgo-alphabets/www/data"
 );
 
 function runFile(file, sandbox) {
