@@ -2,8 +2,8 @@
 
 Written 2026-11-14 for whoever carries the platform next (Cursor, Codex or
 another agent). It covers LanguageStudentDesk (this repo, the platform home),
-[squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data) and
-[squirrelator](https://github.com/squirelworks/squirrelator). Some P3 items
+[squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data) and
+[squirrelator](https://github.com/squirrelgo-institute/squirrelator). Some P3 items
 have started (Desk Math/Electronics, programming course migrates); the rest
 is still open for the next agent.
 

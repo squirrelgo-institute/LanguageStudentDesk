@@ -41,8 +41,8 @@ into the next one. The longer-term order is in `FUTURE-WORK.md`.
    targeting that commit, with the notes from `release-notes/<version>.md`
    (or reuses the draft that already exists for that version), and then
    attaches each release APK (signed with the APK signing key when the
-   `APK_KEYSTORE_BASE64`, `APK_STORE_PASSWORD`, `APK_KEY_ALIAS` and
-   `APK_KEY_PASSWORD` secrets exist, otherwise with each app's fixed debug
+   `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` and
+   `UPLOAD_KEY_PASSWORD` secrets exist, otherwise with each app's fixed debug
    key; the Play upload key is never used here) and each Linux, Windows and
    macOS Desk build as soon as it's built. When everything is attached, it
    adds the table of every app's version and the data commit to the notes

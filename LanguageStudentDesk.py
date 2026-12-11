@@ -28,7 +28,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 BASE = Path(__file__).resolve().parent
-RELEASES = "https://github.com/squirelworks/LanguageStudentDesk/releases"
+RELEASES = "https://github.com/squirrelgo-institute/LanguageStudentDesk/releases"
 
 # Known tools, in display order. Folders with an index.html that are not listed
 # here still show up, under "Other", named after the folder.

@@ -4,7 +4,7 @@
   Nothing is built yet.
 - Date: 2026-11-20
 - Roadmaps: #371 (Japanese Dictionary), #372 (Multilingual Dictionary), shared
-  code #373, builds #374; data squirelworks/squirrel-lang-data#181 (#182–#186).
+  code #373, builds #374; data squirrelgo-institute/squirrel-lang-data#181 (#182–#186).
 - Builds on `0001-native-apps.md` (Kotlin and Compose Multiplatform, `native/`).
 
 ## What we're building

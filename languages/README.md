@@ -7,7 +7,7 @@ Shared language data for LanguageStudentDesk tools.
 Every language's data lives in its own folder. The learner folders hold UI and
 logic only, and load the selected language's data from here.
 
-Language content is moving to [squirrel-lang-data](https://github.com/squirelworks/squirrel-lang-data),
+Language content is moving to [squirrel-lang-data](https://github.com/squirrelgo-institute/squirrel-lang-data),
 checked out here as a submodule at `data/` (clone with `--recursive`, or run
 `git submodule update --init`). Content that has moved is generated into this
 folder by `python3 languages/build_registry.py`; edit it in the data repo, then
